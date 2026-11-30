@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from typing import List, Optional
 
 from finance_mcp.reasoning.schemas import AgentInput, AgentOutput
@@ -45,6 +46,8 @@ def _query_bear_prior(query: str) -> float:
     Symmetric with bull_agent._query_bull_prior.  Neither agent can earn more
     than +0.20 from framing alone, keeping the prior from overwhelming real signals.
     """
+    if os.getenv("QV_DISABLE_QUERY_PRIOR") == "1":
+        return 0.0
     q = query.lower()
     bear_hits = sum(1 for w in _BEAR_QUERY_WORDS if w in q)
     # Bull framing in a bear query context is a net negative for bear confidence.
@@ -147,6 +150,19 @@ async def run_bear_agent(
                     confidence += 0.10
         except Exception as exc:  # noqa: BLE001
             logger.warning("bear_agent analyze_news_impact failed: %s", exc)
+
+    # Pre-registered for Benchmark v2 on 2026-11-30; must not be tuned after results are seen.
+    f = agent_input.context.get("features")
+    if f:
+        if f["ret_20d"] < 0:
+            confidence += 0.06
+            signals.append(f"20-day return is negative ({f['ret_20d']:+.2%}).")
+        if f["ret_60d"] < 0:
+            confidence += 0.06
+            signals.append(f"60-day return is negative ({f['ret_60d']:+.2%}).")
+        if f["dist_52w_high"] <= -0.20:
+            confidence += 0.04
+            signals.append(f"Price is 20%+ below its 52-week high ({f['dist_52w_high']:+.2%}).")
 
     if not signals:
         signals.append("Risk evidence is currently limited; bear case has lower conviction.")

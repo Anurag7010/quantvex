@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from typing import List
 
 from finance_mcp.reasoning.schemas import AgentInput, AgentOutput
@@ -44,6 +45,8 @@ def _query_bull_prior(query: str) -> float:
     Symmetric with bear_agent._query_bear_prior.  Uses query framing as a
     legitimate prior: "Should I buy X?" genuinely asks for upside validation.
     """
+    if os.getenv("QV_DISABLE_QUERY_PRIOR") == "1":
+        return 0.0
     q = query.lower()
     bull_hits = sum(1 for w in _BULL_QUERY_WORDS if w in q)
     # Bear framing in a bull query context reduces the bull prior.
@@ -141,6 +144,19 @@ async def run_bull_agent(agent_input: AgentInput) -> AgentOutput:
                     confidence += 0.06
         except Exception as exc:  # noqa: BLE001
             logger.warning("bull_agent analyze_news_impact failed: %s", exc)
+
+    # Pre-registered for Benchmark v2 on 2026-11-30; must not be tuned after results are seen.
+    f = agent_input.context.get("features")
+    if f:
+        if f["ret_20d"] > 0:
+            confidence += 0.06
+            signals.append(f"20-day return is positive ({f['ret_20d']:+.2%}).")
+        if f["ret_60d"] > 0:
+            confidence += 0.06
+            signals.append(f"60-day return is positive ({f['ret_60d']:+.2%}).")
+        if f["dist_52w_high"] >= -0.05:
+            confidence += 0.04
+            signals.append(f"Price is within 5% of its 52-week high ({f['dist_52w_high']:+.2%}).")
 
     if not signals:
         signals.append("Limited hard signals available; upside case is currently weakly supported.")
