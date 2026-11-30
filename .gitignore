@@ -60,6 +60,8 @@ docker/certs/*
 infra/.env
 frontend/.env
 scripts/benchmark_results.json
-evals/results/
+evals/results/*
+!evals/results/pit_v2_*
+evals/pit/cache/
 
 paper/
