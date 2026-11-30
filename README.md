@@ -11,7 +11,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-4.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Groq](https://img.shields.io/badge/Groq-Llama--3.3--70b-F55036?style=flat-square&logo=groq&logoColor=white)](https://groq.com)
+[![Groq](https://img.shields.io/badge/Groq-gpt--oss--120b-F55036?style=flat-square&logo=groq&logoColor=white)](https://groq.com)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 [![CI](https://github.com/Anurag7010/finance-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Anurag7010/finance-mcp/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage-62%25-yellowgreen?style=flat-square)](https://github.com/Anurag7010/finance-mcp/actions/workflows/ci.yml)
@@ -30,12 +30,14 @@
 
 ## Overview
 
+> **Benchmark v2 (point-in-time, 240 outcome-labelled cases):** the multi-agent verdict pipeline scored **27.1% accuracy (95% CI 21.7–32.9%)**, below the 40.4% majority-class baseline and not distinguishable from a 20-day momentum rule (McNemar p = 0.25). It shows **no demonstrated predictive skill**; graph and news tools were off. Full setup, baselines and limitations: [`evals/RESULTS_v2.md`](evals/RESULTS_v2.md).
+
 QuantVex is a full-stack financial intelligence platform that combines real-time market data, graph-based supply chain causality, live news ingestion, and adversarial multi-agent reasoning to deliver structured, auditable market impact analysis.
 
 Unlike generic AI assistants, every QuantVex response is grounded in real tool calls — live quotes from market APIs, graph traversals over a supply chain knowledge graph, and freshly fetched news — never unverified LLM speculation.
 
 ```
-User query → Groq Llama-3.3-70b selects tool → tool executes against live data/graph/news
+User query → Groq gpt-oss-120b selects tool → tool executes against live data/graph/news
            → structured result → Groq formats response → frontend renders cards
 ```
 
@@ -80,7 +82,7 @@ User query → Groq Llama-3.3-70b selects tool → tool executes against live da
 
 **AI Chat Interface**
 
-- Groq Llama-3.3-70b with strict domain guardrails — finance only, no off-topic answers
+- Groq gpt-oss-120b with strict domain guardrails — finance only, no off-topic answers
 - Full conversation history with 20-turn rolling context window
 - Deterministic tool routing: the model cannot answer news questions from memory
 
@@ -107,7 +109,7 @@ User query → Groq Llama-3.3-70b selects tool → tool executes against live da
 ┌────────────────────────▼────────────────────────────────────┐
 │                    FastAPI MCP Server (v2.0)                  │
 │  /chat · /invoke · /stream/analysis · /health · /verdicts    │
-│              Groq Llama-3.3-70b Chat Agent                   │
+│              Groq gpt-oss-120b Chat Agent                   │
 │         Tool routing · Conversation history · Guardrails     │
 └──┬──────────────┬───────────────┬──────────────┬────────────┘
    │              │               │              │
@@ -134,7 +136,7 @@ Binance WS     20 commodities EventIngestor  Judge Agent
 
 | Layer              | Technology                                                  |
 | ------------------ | ----------------------------------------------------------- |
-| AI Reasoning       | Groq Llama-3.3-70b-versatile (function calling)             |
+| AI Reasoning       | Groq openai/gpt-oss-120b (function calling)             |
 | Backend            | FastAPI 0.104, Python 3.11, Uvicorn                         |
 | Supply Chain Graph | Memgraph (Bolt/Cypher, neo4j Python driver)                 |
 | Semantic Cache     | Qdrant + sentence-transformers (all-MiniLM-L6-v2)           |
@@ -155,7 +157,7 @@ Binance WS     20 commodities EventIngestor  Judge Agent
 quantvex/
 ├── mcp_server/                 # FastAPI server + Groq chat agent
 │   ├── server.py               # All HTTP endpoints
-│   ├── chat_agent.py           # Groq Llama-3.3-70b agent with tool calling
+│   ├── chat_agent.py           # Groq gpt-oss-120b agent with tool calling
 │   ├── capabilities.json       # MCP tool catalog
 │   ├── schemas.py              # Pydantic request/response models
 │   ├── config.py               # Env-driven settings (pydantic-settings)
@@ -254,7 +256,7 @@ All endpoints require `X-API-Key` header except `/health` and `/.well-known/mcp`
 | `GET`  | `/.well-known/mcp`         | MCP discovery metadata                        |
 | `GET`  | `/capabilities`            | Full tool catalog with schemas                |
 | `POST` | `/invoke`                  | Execute any MCP tool by name                  |
-| `POST` | `/chat`                    | Groq Llama-3.3-70b conversational interface   |
+| `POST` | `/chat`                    | Groq gpt-oss-120b conversational interface   |
 | `GET`  | `/stream/analysis`         | SSE stream of multi-agent reasoning steps     |
 | `POST` | `/subscribe`               | Subscribe to a live price stream              |
 | `POST` | `/unsubscribe`             | Cancel a stream subscription                  |
@@ -539,7 +541,7 @@ pytest tests/ --cov=mcp_server --cov=src/finance_mcp --cov-report=term-missing
 
 | Variable                | Required | Description                       |
 | ----------------------- | -------- | --------------------------------- |
-| `GROQ_API_KEY`          | ✅       | Groq API key (Llama-3.3-70b)      |
+| `GROQ_API_KEY`          | ✅       | Groq API key (gpt-oss-120b)      |
 | `MCP_API_KEY`           | ✅       | Server authentication key         |
 | `FINNHUB_API_KEY`       | ✅       | Finnhub market data               |
 | `ALPHA_VANTAGE_API_KEY` | ✅       | Alpha Vantage market data         |
@@ -602,7 +604,7 @@ Cache hits serve from Redis in ~9ms. Cache misses hit Finnhub live (300–600ms 
 
 Multi-agent pipeline evaluated on a 25-query directional-accuracy benchmark (run `python evals/run_evals.py --baseline` to reproduce):
 
-> **Superseded — see Benchmark v2 (evals/RESULTS_v2.md, in progress).** Why: the query wording leaked labels, errors were scored as correct, and the labels were opinions rather than outcomes. The v1 numbers below are kept as history only.
+> **Superseded — see Benchmark v2 ([evals/RESULTS_v2.md](evals/RESULTS_v2.md)).** Why: the query wording leaked labels, errors were scored as correct, and the labels were opinions rather than outcomes. The v1 numbers below are kept as history only.
 
 > Multi-agent pipeline (v1): **76% directional accuracy** vs **68% single-LLM baseline** (no tool use) — **+8 pp improvement** from real-time tool grounding and calibrated adversarial debate.
 
@@ -612,7 +614,7 @@ The benchmark covers 11 clearly bullish tickers (NVDA, MSFT, AAPL...), 8 bearish
 
 ## Codebase
 
-> 77 Python files · 13,302 lines of code · 262 passing unit tests · 62% test coverage
+> 77 Python files · 13,302 lines of code · 298 passing offline tests · 62% test coverage
 
 Generated with: `find . -name "*.py" | xargs wc -l`, `pytest --cov-report=term`.
 

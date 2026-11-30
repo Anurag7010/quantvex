@@ -20,7 +20,7 @@ the expected directional label (`bullish / neutral / bearish`).
 
 ### Test case distribution (25 cases, v1)
 
-> **Superseded — see Benchmark v2 (evals/RESULTS_v2.md, in progress).** Why: the query wording leaked labels, errors were scored as correct, and the labels were opinions rather than outcomes. The v1 history below is kept for the record. The runner now scores failed runs as `error` and excludes them from accuracy.
+> **Superseded — see Benchmark v2 ([RESULTS_v2.md](RESULTS_v2.md)).** Why: the query wording leaked labels, errors were scored as correct, and the labels were opinions rather than outcomes. The v1 history below is kept for the record. The runner now scores failed runs as `error` and excludes them from accuracy.
 
 | Category | Count | Examples |
 |----------|-------|---------|

@@ -1,0 +1,480 @@
+{"id": "AAPL_2025-01-02", "ticker": "AAPL", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AAPL_2025-02-03", "ticker": "AAPL", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AAPL_2025-03-03", "ticker": "AAPL", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AAPL_2025-04-01", "ticker": "AAPL", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AAPL_2025-05-01", "ticker": "AAPL", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AAPL_2025-06-02", "ticker": "AAPL", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MSFT_2025-01-02", "ticker": "MSFT", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MSFT_2025-02-03", "ticker": "MSFT", "as_of": "2025-02-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MSFT_2025-03-03", "ticker": "MSFT", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MSFT_2025-04-01", "ticker": "MSFT", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MSFT_2025-05-01", "ticker": "MSFT", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MSFT_2025-06-02", "ticker": "MSFT", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NVDA_2025-01-02", "ticker": "NVDA", "as_of": "2025-01-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NVDA_2025-02-03", "ticker": "NVDA", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NVDA_2025-03-03", "ticker": "NVDA", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NVDA_2025-04-01", "ticker": "NVDA", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NVDA_2025-05-01", "ticker": "NVDA", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NVDA_2025-06-02", "ticker": "NVDA", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AVGO_2025-01-02", "ticker": "AVGO", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AVGO_2025-02-03", "ticker": "AVGO", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AVGO_2025-03-03", "ticker": "AVGO", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AVGO_2025-04-01", "ticker": "AVGO", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AVGO_2025-05-01", "ticker": "AVGO", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AVGO_2025-06-02", "ticker": "AVGO", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ORCL_2025-01-02", "ticker": "ORCL", "as_of": "2025-01-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ORCL_2025-02-03", "ticker": "ORCL", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ORCL_2025-03-03", "ticker": "ORCL", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ORCL_2025-04-01", "ticker": "ORCL", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ORCL_2025-05-01", "ticker": "ORCL", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ORCL_2025-06-02", "ticker": "ORCL", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GOOGL_2025-01-02", "ticker": "GOOGL", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GOOGL_2025-02-03", "ticker": "GOOGL", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GOOGL_2025-03-03", "ticker": "GOOGL", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GOOGL_2025-04-01", "ticker": "GOOGL", "as_of": "2025-04-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GOOGL_2025-05-01", "ticker": "GOOGL", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GOOGL_2025-06-02", "ticker": "GOOGL", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "META_2025-01-02", "ticker": "META", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "META_2025-02-03", "ticker": "META", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "META_2025-03-03", "ticker": "META", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "META_2025-04-01", "ticker": "META", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "META_2025-05-01", "ticker": "META", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "META_2025-06-02", "ticker": "META", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NFLX_2025-01-02", "ticker": "NFLX", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NFLX_2025-02-03", "ticker": "NFLX", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NFLX_2025-03-03", "ticker": "NFLX", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NFLX_2025-04-01", "ticker": "NFLX", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NFLX_2025-05-01", "ticker": "NFLX", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NFLX_2025-06-02", "ticker": "NFLX", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "DIS_2025-01-02", "ticker": "DIS", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "DIS_2025-02-03", "ticker": "DIS", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "DIS_2025-03-03", "ticker": "DIS", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "DIS_2025-04-01", "ticker": "DIS", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "DIS_2025-05-01", "ticker": "DIS", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "DIS_2025-06-02", "ticker": "DIS", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "VZ_2025-01-02", "ticker": "VZ", "as_of": "2025-01-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "VZ_2025-02-03", "ticker": "VZ", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "VZ_2025-03-03", "ticker": "VZ", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "VZ_2025-04-01", "ticker": "VZ", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "VZ_2025-05-01", "ticker": "VZ", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "VZ_2025-06-02", "ticker": "VZ", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AMZN_2025-01-02", "ticker": "AMZN", "as_of": "2025-01-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AMZN_2025-02-03", "ticker": "AMZN", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AMZN_2025-03-03", "ticker": "AMZN", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AMZN_2025-04-01", "ticker": "AMZN", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AMZN_2025-05-01", "ticker": "AMZN", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AMZN_2025-06-02", "ticker": "AMZN", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "TSLA_2025-01-02", "ticker": "TSLA", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "TSLA_2025-02-03", "ticker": "TSLA", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "TSLA_2025-03-03", "ticker": "TSLA", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "TSLA_2025-04-01", "ticker": "TSLA", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "TSLA_2025-05-01", "ticker": "TSLA", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "TSLA_2025-06-02", "ticker": "TSLA", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HD_2025-01-02", "ticker": "HD", "as_of": "2025-01-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HD_2025-02-03", "ticker": "HD", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HD_2025-03-03", "ticker": "HD", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HD_2025-04-01", "ticker": "HD", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HD_2025-05-01", "ticker": "HD", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HD_2025-06-02", "ticker": "HD", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MCD_2025-01-02", "ticker": "MCD", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MCD_2025-02-03", "ticker": "MCD", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MCD_2025-03-03", "ticker": "MCD", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MCD_2025-04-01", "ticker": "MCD", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MCD_2025-05-01", "ticker": "MCD", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MCD_2025-06-02", "ticker": "MCD", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NKE_2025-01-02", "ticker": "NKE", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NKE_2025-02-03", "ticker": "NKE", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NKE_2025-03-03", "ticker": "NKE", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NKE_2025-04-01", "ticker": "NKE", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NKE_2025-05-01", "ticker": "NKE", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "NKE_2025-06-02", "ticker": "NKE", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PG_2025-01-02", "ticker": "PG", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PG_2025-02-03", "ticker": "PG", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PG_2025-03-03", "ticker": "PG", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PG_2025-04-01", "ticker": "PG", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PG_2025-05-01", "ticker": "PG", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PG_2025-06-02", "ticker": "PG", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "KO_2025-01-02", "ticker": "KO", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "KO_2025-02-03", "ticker": "KO", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "KO_2025-03-03", "ticker": "KO", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "KO_2025-04-01", "ticker": "KO", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "KO_2025-05-01", "ticker": "KO", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "KO_2025-06-02", "ticker": "KO", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PEP_2025-01-02", "ticker": "PEP", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PEP_2025-02-03", "ticker": "PEP", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PEP_2025-03-03", "ticker": "PEP", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PEP_2025-04-01", "ticker": "PEP", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PEP_2025-05-01", "ticker": "PEP", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "PEP_2025-06-02", "ticker": "PEP", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COST_2025-01-02", "ticker": "COST", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COST_2025-02-03", "ticker": "COST", "as_of": "2025-02-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COST_2025-03-03", "ticker": "COST", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COST_2025-04-01", "ticker": "COST", "as_of": "2025-04-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COST_2025-05-01", "ticker": "COST", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COST_2025-06-02", "ticker": "COST", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "WMT_2025-01-02", "ticker": "WMT", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "WMT_2025-02-03", "ticker": "WMT", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "WMT_2025-03-03", "ticker": "WMT", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "WMT_2025-04-01", "ticker": "WMT", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "WMT_2025-05-01", "ticker": "WMT", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "WMT_2025-06-02", "ticker": "WMT", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JNJ_2025-01-02", "ticker": "JNJ", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JNJ_2025-02-03", "ticker": "JNJ", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JNJ_2025-03-03", "ticker": "JNJ", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JNJ_2025-04-01", "ticker": "JNJ", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JNJ_2025-05-01", "ticker": "JNJ", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JNJ_2025-06-02", "ticker": "JNJ", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNH_2025-01-02", "ticker": "UNH", "as_of": "2025-01-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNH_2025-02-03", "ticker": "UNH", "as_of": "2025-02-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNH_2025-03-03", "ticker": "UNH", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNH_2025-04-01", "ticker": "UNH", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNH_2025-05-01", "ticker": "UNH", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNH_2025-06-02", "ticker": "UNH", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "LLY_2025-01-02", "ticker": "LLY", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "LLY_2025-02-03", "ticker": "LLY", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "LLY_2025-03-03", "ticker": "LLY", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "LLY_2025-04-01", "ticker": "LLY", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "LLY_2025-05-01", "ticker": "LLY", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "LLY_2025-06-02", "ticker": "LLY", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MRK_2025-01-02", "ticker": "MRK", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MRK_2025-02-03", "ticker": "MRK", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MRK_2025-03-03", "ticker": "MRK", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MRK_2025-04-01", "ticker": "MRK", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MRK_2025-05-01", "ticker": "MRK", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MRK_2025-06-02", "ticker": "MRK", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ABBV_2025-01-02", "ticker": "ABBV", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ABBV_2025-02-03", "ticker": "ABBV", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ABBV_2025-03-03", "ticker": "ABBV", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ABBV_2025-04-01", "ticker": "ABBV", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ABBV_2025-05-01", "ticker": "ABBV", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "ABBV_2025-06-02", "ticker": "ABBV", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JPM_2025-01-02", "ticker": "JPM", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JPM_2025-02-03", "ticker": "JPM", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JPM_2025-03-03", "ticker": "JPM", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JPM_2025-04-01", "ticker": "JPM", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JPM_2025-05-01", "ticker": "JPM", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "JPM_2025-06-02", "ticker": "JPM", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "BAC_2025-01-02", "ticker": "BAC", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "BAC_2025-02-03", "ticker": "BAC", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "BAC_2025-03-03", "ticker": "BAC", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "BAC_2025-04-01", "ticker": "BAC", "as_of": "2025-04-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "BAC_2025-05-01", "ticker": "BAC", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "BAC_2025-06-02", "ticker": "BAC", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "V_2025-01-02", "ticker": "V", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "V_2025-02-03", "ticker": "V", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "V_2025-03-03", "ticker": "V", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "V_2025-04-01", "ticker": "V", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "V_2025-05-01", "ticker": "V", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "V_2025-06-02", "ticker": "V", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MA_2025-01-02", "ticker": "MA", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MA_2025-02-03", "ticker": "MA", "as_of": "2025-02-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MA_2025-03-03", "ticker": "MA", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MA_2025-04-01", "ticker": "MA", "as_of": "2025-04-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MA_2025-05-01", "ticker": "MA", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "MA_2025-06-02", "ticker": "MA", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GS_2025-01-02", "ticker": "GS", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GS_2025-02-03", "ticker": "GS", "as_of": "2025-02-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GS_2025-03-03", "ticker": "GS", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GS_2025-04-01", "ticker": "GS", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GS_2025-05-01", "ticker": "GS", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GS_2025-06-02", "ticker": "GS", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "XOM_2025-01-02", "ticker": "XOM", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "XOM_2025-02-03", "ticker": "XOM", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "XOM_2025-03-03", "ticker": "XOM", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "XOM_2025-04-01", "ticker": "XOM", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "XOM_2025-05-01", "ticker": "XOM", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "XOM_2025-06-02", "ticker": "XOM", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CVX_2025-01-02", "ticker": "CVX", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CVX_2025-02-03", "ticker": "CVX", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CVX_2025-03-03", "ticker": "CVX", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CVX_2025-04-01", "ticker": "CVX", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CVX_2025-05-01", "ticker": "CVX", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CVX_2025-06-02", "ticker": "CVX", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COP_2025-01-02", "ticker": "COP", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COP_2025-02-03", "ticker": "COP", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COP_2025-03-03", "ticker": "COP", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COP_2025-04-01", "ticker": "COP", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COP_2025-05-01", "ticker": "COP", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "COP_2025-06-02", "ticker": "COP", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "SLB_2025-01-02", "ticker": "SLB", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "SLB_2025-02-03", "ticker": "SLB", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "SLB_2025-03-03", "ticker": "SLB", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "SLB_2025-04-01", "ticker": "SLB", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "SLB_2025-05-01", "ticker": "SLB", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "SLB_2025-06-02", "ticker": "SLB", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "EOG_2025-01-02", "ticker": "EOG", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "EOG_2025-02-03", "ticker": "EOG", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "EOG_2025-03-03", "ticker": "EOG", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "EOG_2025-04-01", "ticker": "EOG", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "EOG_2025-05-01", "ticker": "EOG", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "EOG_2025-06-02", "ticker": "EOG", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CAT_2025-01-02", "ticker": "CAT", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CAT_2025-02-03", "ticker": "CAT", "as_of": "2025-02-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CAT_2025-03-03", "ticker": "CAT", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CAT_2025-04-01", "ticker": "CAT", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CAT_2025-05-01", "ticker": "CAT", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "CAT_2025-06-02", "ticker": "CAT", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GE_2025-01-02", "ticker": "GE", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GE_2025-02-03", "ticker": "GE", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GE_2025-03-03", "ticker": "GE", "as_of": "2025-03-03", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GE_2025-04-01", "ticker": "GE", "as_of": "2025-04-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GE_2025-05-01", "ticker": "GE", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "GE_2025-06-02", "ticker": "GE", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HON_2025-01-02", "ticker": "HON", "as_of": "2025-01-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HON_2025-02-03", "ticker": "HON", "as_of": "2025-02-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HON_2025-03-03", "ticker": "HON", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HON_2025-04-01", "ticker": "HON", "as_of": "2025-04-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HON_2025-05-01", "ticker": "HON", "as_of": "2025-05-01", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "HON_2025-06-02", "ticker": "HON", "as_of": "2025-06-02", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNP_2025-01-02", "ticker": "UNP", "as_of": "2025-01-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNP_2025-02-03", "ticker": "UNP", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNP_2025-03-03", "ticker": "UNP", "as_of": "2025-03-03", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNP_2025-04-01", "ticker": "UNP", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNP_2025-05-01", "ticker": "UNP", "as_of": "2025-05-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "UNP_2025-06-02", "ticker": "UNP", "as_of": "2025-06-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "RTX_2025-01-02", "ticker": "RTX", "as_of": "2025-01-02", "label": "HOLD", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "RTX_2025-02-03", "ticker": "RTX", "as_of": "2025-02-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "RTX_2025-03-03", "ticker": "RTX", "as_of": "2025-03-03", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "RTX_2025-04-01", "ticker": "RTX", "as_of": "2025-04-01", "label": "BEARISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "RTX_2025-05-01", "ticker": "RTX", "as_of": "2025-05-01", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "RTX_2025-06-02", "ticker": "RTX", "as_of": "2025-06-02", "label": "BULLISH", "status": "error", "pred": null, "error": "ModuleNotFoundError(\"No module named 'finance_mcp'\")"}
+{"id": "AAPL_2025-01-02", "ticker": "AAPL", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.29}
+{"id": "AAPL_2025-02-03", "ticker": "AAPL", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "AAPL_2025-03-03", "ticker": "AAPL", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.11}
+{"id": "AAPL_2025-04-01", "ticker": "AAPL", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "AAPL_2025-05-01", "ticker": "AAPL", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "AAPL_2025-06-02", "ticker": "AAPL", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "MSFT_2025-01-02", "ticker": "MSFT", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "MSFT_2025-02-03", "ticker": "MSFT", "as_of": "2025-02-03", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "MSFT_2025-03-03", "ticker": "MSFT", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "MSFT_2025-04-01", "ticker": "MSFT", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "MSFT_2025-05-01", "ticker": "MSFT", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "MSFT_2025-06-02", "ticker": "MSFT", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "NVDA_2025-01-02", "ticker": "NVDA", "as_of": "2025-01-02", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "NVDA_2025-02-03", "ticker": "NVDA", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "NVDA_2025-03-03", "ticker": "NVDA", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "NVDA_2025-04-01", "ticker": "NVDA", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "NVDA_2025-05-01", "ticker": "NVDA", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "NVDA_2025-06-02", "ticker": "NVDA", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "AVGO_2025-01-02", "ticker": "AVGO", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "AVGO_2025-02-03", "ticker": "AVGO", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "AVGO_2025-03-03", "ticker": "AVGO", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "AVGO_2025-04-01", "ticker": "AVGO", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.09}
+{"id": "AVGO_2025-05-01", "ticker": "AVGO", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "AVGO_2025-06-02", "ticker": "AVGO", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "ORCL_2025-01-02", "ticker": "ORCL", "as_of": "2025-01-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "ORCL_2025-02-03", "ticker": "ORCL", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "ORCL_2025-03-03", "ticker": "ORCL", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "ORCL_2025-04-01", "ticker": "ORCL", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "ORCL_2025-05-01", "ticker": "ORCL", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "ORCL_2025-06-02", "ticker": "ORCL", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "GOOGL_2025-01-02", "ticker": "GOOGL", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "GOOGL_2025-02-03", "ticker": "GOOGL", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "GOOGL_2025-03-03", "ticker": "GOOGL", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "GOOGL_2025-04-01", "ticker": "GOOGL", "as_of": "2025-04-01", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.14}
+{"id": "GOOGL_2025-05-01", "ticker": "GOOGL", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "GOOGL_2025-06-02", "ticker": "GOOGL", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "META_2025-01-02", "ticker": "META", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "META_2025-02-03", "ticker": "META", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "META_2025-03-03", "ticker": "META", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "META_2025-04-01", "ticker": "META", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "META_2025-05-01", "ticker": "META", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.09}
+{"id": "META_2025-06-02", "ticker": "META", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "NFLX_2025-01-02", "ticker": "NFLX", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "NFLX_2025-02-03", "ticker": "NFLX", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "NFLX_2025-03-03", "ticker": "NFLX", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "NFLX_2025-04-01", "ticker": "NFLX", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "NFLX_2025-05-01", "ticker": "NFLX", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "NFLX_2025-06-02", "ticker": "NFLX", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "DIS_2025-01-02", "ticker": "DIS", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "DIS_2025-02-03", "ticker": "DIS", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "DIS_2025-03-03", "ticker": "DIS", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "DIS_2025-04-01", "ticker": "DIS", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "DIS_2025-05-01", "ticker": "DIS", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "DIS_2025-06-02", "ticker": "DIS", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "VZ_2025-01-02", "ticker": "VZ", "as_of": "2025-01-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "VZ_2025-02-03", "ticker": "VZ", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "VZ_2025-03-03", "ticker": "VZ", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.12}
+{"id": "VZ_2025-04-01", "ticker": "VZ", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "VZ_2025-05-01", "ticker": "VZ", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "VZ_2025-06-02", "ticker": "VZ", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "AMZN_2025-01-02", "ticker": "AMZN", "as_of": "2025-01-02", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "AMZN_2025-02-03", "ticker": "AMZN", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "AMZN_2025-03-03", "ticker": "AMZN", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "AMZN_2025-04-01", "ticker": "AMZN", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "AMZN_2025-05-01", "ticker": "AMZN", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "AMZN_2025-06-02", "ticker": "AMZN", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "TSLA_2025-01-02", "ticker": "TSLA", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "TSLA_2025-02-03", "ticker": "TSLA", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "TSLA_2025-03-03", "ticker": "TSLA", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.14}
+{"id": "TSLA_2025-04-01", "ticker": "TSLA", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.13}
+{"id": "TSLA_2025-05-01", "ticker": "TSLA", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "TSLA_2025-06-02", "ticker": "TSLA", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "HD_2025-01-02", "ticker": "HD", "as_of": "2025-01-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "HD_2025-02-03", "ticker": "HD", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "HD_2025-03-03", "ticker": "HD", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "HD_2025-04-01", "ticker": "HD", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "HD_2025-05-01", "ticker": "HD", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "HD_2025-06-02", "ticker": "HD", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "MCD_2025-01-02", "ticker": "MCD", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "MCD_2025-02-03", "ticker": "MCD", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "MCD_2025-03-03", "ticker": "MCD", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "MCD_2025-04-01", "ticker": "MCD", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "MCD_2025-05-01", "ticker": "MCD", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "MCD_2025-06-02", "ticker": "MCD", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "NKE_2025-01-02", "ticker": "NKE", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "NKE_2025-02-03", "ticker": "NKE", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "NKE_2025-03-03", "ticker": "NKE", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "NKE_2025-04-01", "ticker": "NKE", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "NKE_2025-05-01", "ticker": "NKE", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.09}
+{"id": "NKE_2025-06-02", "ticker": "NKE", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "PG_2025-01-02", "ticker": "PG", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "PG_2025-02-03", "ticker": "PG", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "PG_2025-03-03", "ticker": "PG", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "PG_2025-04-01", "ticker": "PG", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "PG_2025-05-01", "ticker": "PG", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "PG_2025-06-02", "ticker": "PG", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "KO_2025-01-02", "ticker": "KO", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "KO_2025-02-03", "ticker": "KO", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "KO_2025-03-03", "ticker": "KO", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "KO_2025-04-01", "ticker": "KO", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "KO_2025-05-01", "ticker": "KO", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "KO_2025-06-02", "ticker": "KO", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.09}
+{"id": "PEP_2025-01-02", "ticker": "PEP", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "PEP_2025-02-03", "ticker": "PEP", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "PEP_2025-03-03", "ticker": "PEP", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "PEP_2025-04-01", "ticker": "PEP", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "PEP_2025-05-01", "ticker": "PEP", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "PEP_2025-06-02", "ticker": "PEP", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.11}
+{"id": "COST_2025-01-02", "ticker": "COST", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "COST_2025-02-03", "ticker": "COST", "as_of": "2025-02-03", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "COST_2025-03-03", "ticker": "COST", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.12}
+{"id": "COST_2025-04-01", "ticker": "COST", "as_of": "2025-04-01", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "COST_2025-05-01", "ticker": "COST", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "COST_2025-06-02", "ticker": "COST", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "WMT_2025-01-02", "ticker": "WMT", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "WMT_2025-02-03", "ticker": "WMT", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "WMT_2025-03-03", "ticker": "WMT", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "WMT_2025-04-01", "ticker": "WMT", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "WMT_2025-05-01", "ticker": "WMT", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "WMT_2025-06-02", "ticker": "WMT", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "JNJ_2025-01-02", "ticker": "JNJ", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "JNJ_2025-02-03", "ticker": "JNJ", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "JNJ_2025-03-03", "ticker": "JNJ", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "JNJ_2025-04-01", "ticker": "JNJ", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "JNJ_2025-05-01", "ticker": "JNJ", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.14}
+{"id": "JNJ_2025-06-02", "ticker": "JNJ", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "UNH_2025-01-02", "ticker": "UNH", "as_of": "2025-01-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "UNH_2025-02-03", "ticker": "UNH", "as_of": "2025-02-03", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "UNH_2025-03-03", "ticker": "UNH", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.12}
+{"id": "UNH_2025-04-01", "ticker": "UNH", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.21}
+{"id": "UNH_2025-05-01", "ticker": "UNH", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.26}
+{"id": "UNH_2025-06-02", "ticker": "UNH", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.12}
+{"id": "LLY_2025-01-02", "ticker": "LLY", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "LLY_2025-02-03", "ticker": "LLY", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "LLY_2025-03-03", "ticker": "LLY", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "LLY_2025-04-01", "ticker": "LLY", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.16}
+{"id": "LLY_2025-05-01", "ticker": "LLY", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.11}
+{"id": "LLY_2025-06-02", "ticker": "LLY", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "MRK_2025-01-02", "ticker": "MRK", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "MRK_2025-02-03", "ticker": "MRK", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.11}
+{"id": "MRK_2025-03-03", "ticker": "MRK", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "MRK_2025-04-01", "ticker": "MRK", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.09}
+{"id": "MRK_2025-05-01", "ticker": "MRK", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.11}
+{"id": "MRK_2025-06-02", "ticker": "MRK", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "ABBV_2025-01-02", "ticker": "ABBV", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "ABBV_2025-02-03", "ticker": "ABBV", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "ABBV_2025-03-03", "ticker": "ABBV", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.12}
+{"id": "ABBV_2025-04-01", "ticker": "ABBV", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "ABBV_2025-05-01", "ticker": "ABBV", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "ABBV_2025-06-02", "ticker": "ABBV", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "JPM_2025-01-02", "ticker": "JPM", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.13}
+{"id": "JPM_2025-02-03", "ticker": "JPM", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.15}
+{"id": "JPM_2025-03-03", "ticker": "JPM", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.12}
+{"id": "JPM_2025-04-01", "ticker": "JPM", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "JPM_2025-05-01", "ticker": "JPM", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "JPM_2025-06-02", "ticker": "JPM", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.09}
+{"id": "BAC_2025-01-02", "ticker": "BAC", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "BAC_2025-02-03", "ticker": "BAC", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.18}
+{"id": "BAC_2025-03-03", "ticker": "BAC", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "BAC_2025-04-01", "ticker": "BAC", "as_of": "2025-04-01", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "BAC_2025-05-01", "ticker": "BAC", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "BAC_2025-06-02", "ticker": "BAC", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "V_2025-01-02", "ticker": "V", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "V_2025-02-03", "ticker": "V", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "V_2025-03-03", "ticker": "V", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "V_2025-04-01", "ticker": "V", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.15}
+{"id": "V_2025-05-01", "ticker": "V", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "V_2025-06-02", "ticker": "V", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "MA_2025-01-02", "ticker": "MA", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "MA_2025-02-03", "ticker": "MA", "as_of": "2025-02-03", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "MA_2025-03-03", "ticker": "MA", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "MA_2025-04-01", "ticker": "MA", "as_of": "2025-04-01", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.18}
+{"id": "MA_2025-05-01", "ticker": "MA", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "MA_2025-06-02", "ticker": "MA", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.16}
+{"id": "GS_2025-01-02", "ticker": "GS", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "GS_2025-02-03", "ticker": "GS", "as_of": "2025-02-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "GS_2025-03-03", "ticker": "GS", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "GS_2025-04-01", "ticker": "GS", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.19}
+{"id": "GS_2025-05-01", "ticker": "GS", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "GS_2025-06-02", "ticker": "GS", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "XOM_2025-01-02", "ticker": "XOM", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "XOM_2025-02-03", "ticker": "XOM", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "XOM_2025-03-03", "ticker": "XOM", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "XOM_2025-04-01", "ticker": "XOM", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "XOM_2025-05-01", "ticker": "XOM", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "XOM_2025-06-02", "ticker": "XOM", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "CVX_2025-01-02", "ticker": "CVX", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "CVX_2025-02-03", "ticker": "CVX", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "CVX_2025-03-03", "ticker": "CVX", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "CVX_2025-04-01", "ticker": "CVX", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "CVX_2025-05-01", "ticker": "CVX", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "CVX_2025-06-02", "ticker": "CVX", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "COP_2025-01-02", "ticker": "COP", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.13}
+{"id": "COP_2025-02-03", "ticker": "COP", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "COP_2025-03-03", "ticker": "COP", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.15}
+{"id": "COP_2025-04-01", "ticker": "COP", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "COP_2025-05-01", "ticker": "COP", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "COP_2025-06-02", "ticker": "COP", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "SLB_2025-01-02", "ticker": "SLB", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.12}
+{"id": "SLB_2025-02-03", "ticker": "SLB", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.15}
+{"id": "SLB_2025-03-03", "ticker": "SLB", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "SLB_2025-04-01", "ticker": "SLB", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "SLB_2025-05-01", "ticker": "SLB", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.1}
+{"id": "SLB_2025-06-02", "ticker": "SLB", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.11}
+{"id": "EOG_2025-01-02", "ticker": "EOG", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "EOG_2025-02-03", "ticker": "EOG", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "EOG_2025-03-03", "ticker": "EOG", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "EOG_2025-04-01", "ticker": "EOG", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "EOG_2025-05-01", "ticker": "EOG", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "EOG_2025-06-02", "ticker": "EOG", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.11}
+{"id": "CAT_2025-01-02", "ticker": "CAT", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "CAT_2025-02-03", "ticker": "CAT", "as_of": "2025-02-03", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "CAT_2025-03-03", "ticker": "CAT", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "CAT_2025-04-01", "ticker": "CAT", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.13}
+{"id": "CAT_2025-05-01", "ticker": "CAT", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "STRONG SELL", "latency_ms": 0.15}
+{"id": "CAT_2025-06-02", "ticker": "CAT", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "BUY", "latency_ms": 0.1}
+{"id": "GE_2025-01-02", "ticker": "GE", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "GE_2025-02-03", "ticker": "GE", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "GE_2025-03-03", "ticker": "GE", "as_of": "2025-03-03", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.13}
+{"id": "GE_2025-04-01", "ticker": "GE", "as_of": "2025-04-01", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "GE_2025-05-01", "ticker": "GE", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "GE_2025-06-02", "ticker": "GE", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.1}
+{"id": "HON_2025-01-02", "ticker": "HON", "as_of": "2025-01-02", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "HON_2025-02-03", "ticker": "HON", "as_of": "2025-02-03", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.1}
+{"id": "HON_2025-03-03", "ticker": "HON", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "HON_2025-04-01", "ticker": "HON", "as_of": "2025-04-01", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "HON_2025-05-01", "ticker": "HON", "as_of": "2025-05-01", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.1}
+{"id": "HON_2025-06-02", "ticker": "HON", "as_of": "2025-06-02", "label": "BEARISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.12}
+{"id": "UNP_2025-01-02", "ticker": "UNP", "as_of": "2025-01-02", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.09}
+{"id": "UNP_2025-02-03", "ticker": "UNP", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
+{"id": "UNP_2025-03-03", "ticker": "UNP", "as_of": "2025-03-03", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "UNP_2025-04-01", "ticker": "UNP", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.09}
+{"id": "UNP_2025-05-01", "ticker": "UNP", "as_of": "2025-05-01", "label": "BEARISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.11}
+{"id": "UNP_2025-06-02", "ticker": "UNP", "as_of": "2025-06-02", "label": "HOLD", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "RTX_2025-01-02", "ticker": "RTX", "as_of": "2025-01-02", "label": "HOLD", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.16}
+{"id": "RTX_2025-02-03", "ticker": "RTX", "as_of": "2025-02-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.19}
+{"id": "RTX_2025-03-03", "ticker": "RTX", "as_of": "2025-03-03", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.12}
+{"id": "RTX_2025-04-01", "ticker": "RTX", "as_of": "2025-04-01", "label": "BEARISH", "status": "ok", "pred": "HOLD", "raw_verdict": "HOLD", "latency_ms": 0.11}
+{"id": "RTX_2025-05-01", "ticker": "RTX", "as_of": "2025-05-01", "label": "BULLISH", "status": "ok", "pred": "BEARISH", "raw_verdict": "SELL", "latency_ms": 0.12}
+{"id": "RTX_2025-06-02", "ticker": "RTX", "as_of": "2025-06-02", "label": "BULLISH", "status": "ok", "pred": "BULLISH", "raw_verdict": "STRONG BUY", "latency_ms": 0.11}
