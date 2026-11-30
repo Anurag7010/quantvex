@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**QuantVex** — an AI-powered financial intelligence platform. A FastAPI backend exposes an MCP (Model Context Protocol) server backed by GPT-4o with tool-calling. The frontend is a React 19/TypeScript app. Infrastructure is Docker Compose.
+**QuantVex** — an AI-powered financial intelligence platform. A FastAPI backend exposes an MCP (Model Context Protocol) server backed by a Groq-hosted LLM (default openai/gpt-oss-120b, set via GROQ_MODEL) with tool-calling. The frontend is a React 19/TypeScript app. Infrastructure is Docker Compose.
 
 ## Commands
 
@@ -69,7 +69,7 @@ python scripts/e2e_pipeline.py
 React frontend  →  POST /chat or /invoke  →  FastAPI (mcp_server/server.py)
                         ↓                          ↓
                   chat_agent.py             invoke_handlers/
-                  (GPT-4o function           one file per tool
+                  (LLM function              one file per tool
                    calling loop)                   ↓
                         └──────────────────→ services + connectors
                                                    ↓
@@ -81,12 +81,12 @@ React frontend  →  POST /chat or /invoke  →  FastAPI (mcp_server/server.py)
 | Path                               | Role                                                                                                            |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `mcp_server/server.py`             | All HTTP endpoints; auth (`X-API-Key`), rate limiting, CORS                                                     |
-| `mcp_server/chat_agent.py`         | GPT-4o agent with finance domain guardrails and 20-turn history                                                 |
+| `mcp_server/chat_agent.py`         | Groq-hosted LLM (default openai/gpt-oss-120b, set via GROQ_MODEL) agent with finance domain guardrails and 20-turn history                                                 |
 | `mcp_server/capabilities.json`     | MCP tool catalog (schema definitions for all six tools)                                                          |
 | `mcp_server/config.py`             | All settings via `pydantic_settings`; loaded from `.env`                                                         |
 | `mcp_server/invoke_handlers/`      | One file per MCP tool (`quote_latest`, `quote_stream`, `trace_impact`, `news_analysis`, `multi_agent_analysis`, `edgar_refresh`, `stream_analysis`) |
 | `src/finance_mcp/graph/client.py`  | `GraphClient` — parameterised Cypher over Bolt (Memgraph), injection-safe, connection-pooled                     |
-| `src/finance_mcp/edgar/`           | EDGAR HTTP client, GPT-4o supplier extractor, graph updater                                                      |
+| `src/finance_mcp/edgar/`           | EDGAR HTTP client, Groq-hosted LLM supplier extractor, graph updater                                                      |
 | `src/finance_mcp/causal/`          | OLS causal beta calibration on DEPENDS_ON edges (yfinance + scipy)                                               |
 | `src/finance_mcp/verdict_history/` | SQLite verdict store + async 5d/30d accuracy tracking                                                            |
 | `src/finance_mcp/reasoning/`       | `bull_agent.py`, `bear_agent.py`, `judge_agent.py`, `orchestrator.py` — concurrent execution via asyncio         |
@@ -103,7 +103,7 @@ Quote requests follow: **Qdrant semantic cache → Redis snapshot → Finnhub RE
 
 ### Multi-Agent Pipeline
 
-`orchestrator.py` runs bull and bear agents concurrently with `asyncio.gather`. Each agent calls the same live tools (quote, trace_impact, news). `judge_agent.py` compares confidence scores to emit one of: `STRONG BUY / BUY / HOLD / SELL / STRONG SELL / INSUFFICIENT DATA`.
+`orchestrator.py` runs bull and bear agents concurrently with `asyncio.gather`. Each agent calls the same live tools (quote, trace_impact, news). `judge_agent.py` compares confidence scores to emit one of: `STRONG BUY / BUY / HOLD / SELL / STRONG SELL / INSUFFICIENT DATA`. Note: the bull/bear/judge verdict is rule-based (additive confidence scores plus thresholds in `_compute_verdict`), not decided by an LLM.
 
 ### Graph Schema (Memgraph)
 
@@ -115,7 +115,7 @@ Three vertex types (`Company`, `Commodity`, `Event`) and three edge types (`DEPE
 2. Implement handler in `mcp_server/invoke_handlers/<tool_name>.py`
 3. Export from `mcp_server/invoke_handlers/__init__.py`
 4. Add dispatch branch in `server.py` `/invoke` handler
-5. Add GPT-4o function declaration + `_execute_tool` mapping in `chat_agent.py`
+5. Add LLM function declaration + `_execute_tool` mapping in `chat_agent.py`
 6. Add tests mirroring `tests/test_mcp_invoke.py`
 
 ## Key Invariants

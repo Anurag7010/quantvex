@@ -18,13 +18,15 @@ the expected directional label (`bullish / neutral / bearish`).
 | SELL, STRONG SELL | bearish |
 | INSUFFICIENT DATA | neutral |
 
-### Test case distribution
+### Test case distribution (25 cases, v1)
+
+> **Superseded — see Benchmark v2 (evals/RESULTS_v2.md, in progress).** Why: the query wording leaked labels, errors were scored as correct, and the labels were opinions rather than outcomes. The v1 history below is kept for the record. The runner now scores failed runs as `error` and excludes them from accuracy.
 
 | Category | Count | Examples |
 |----------|-------|---------|
-| Clearly bullish | 10 | NVDA, MSFT, AAPL, AMZN, GOOGL, META, V, JPM, LLY, CRM |
-| Clearly bearish | 7 | INTC, PARA, MPW, PFE, BYND, WBA, QCOM |
-| Contested HOLD | 8 | TSLA, AMD, BABA, PYPL, NFLX, XOM, DIS, BRK-B |
+| Clearly bullish | 11 | NVDA, MSFT, AAPL, AMZN, GOOGL, META, V, JPM, BRK-B, LLY, CRM |
+| Clearly bearish | 8 | INTC, PARA, MPW, PFE, BYND, WBA, DIS, QCOM |
+| Contested HOLD | 6 | TSLA, AMD, BABA, PYPL, NFLX, XOM |
 
 ## Running
 

@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import sys
 import time
 from datetime import datetime
@@ -75,14 +76,14 @@ async def _run_multi_agent(query: str, ticker: Optional[str]) -> dict:
     response = await handle_multi_agent_analysis(query=query, ticker=ticker)
     if response.success and response.data:
         return response.data
-    return {"verdict": "INSUFFICIENT DATA", "error": response.error}
+    raise RuntimeError(response.error or "multi-agent run returned no data")
 
 
 # ------------------------------------------------------------------
 # Baseline: single LLM call with no tools
 # ------------------------------------------------------------------
 async def _run_baseline(query: str, ticker: Optional[str]) -> str:
-    """Ask a plain Groq LLM (no tools) for a buy/hold/sell verdict."""
+    """Ask a plain Groq LLM (no tools) for a buy/hold/sell verdict. Returns "error" on any failure."""
     try:
         from openai import AsyncOpenAI
 
@@ -90,7 +91,7 @@ async def _run_baseline(query: str, ticker: Optional[str]) -> str:
 
         settings = get_settings()
         if not settings.groq_api_key:
-            return "neutral"
+            return "error"
 
         client = AsyncOpenAI(
             api_key=settings.groq_api_key,
@@ -104,13 +105,13 @@ async def _run_baseline(query: str, ticker: Optional[str]) -> str:
         resp = await client.chat.completions.create(
             model=settings.groq_model,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=5,
+            max_tokens=300,  # reasoning model: needs room beyond the one-word answer
             temperature=0.0,
         )
-        raw = resp.choices[0].message.content.strip().upper()
-        return _map_verdict(raw)
+        m = re.search(r"BUY|SELL|HOLD", (resp.choices[0].message.content or "").upper())
+        return _map_verdict(m.group(0)) if m else "error"
     except Exception:
-        return "neutral"
+        return "error"
 
 
 # ------------------------------------------------------------------
@@ -127,7 +128,7 @@ def _print_table(results: list[dict]) -> None:
     print(header)
     print(sep)
     for r in results:
-        match_sym = "PASS" if r["pass"] else "FAIL"
+        match_sym = "ERROR" if r["status"] == "error" else ("PASS" if r["pass"] else "FAIL")
         print(
             f"{r['id']:<{w_id}} {str(r['ticker']):<{w_ticker}} "
             f"{r['expected']:<{w_exp}} {match_sym:<{w_match}} "
@@ -162,14 +163,16 @@ async def run_evals(
         try:
             data = await _run_multi_agent(case["query"], case.get("ticker"))
             verdict = data.get("verdict", "INSUFFICIENT DATA")
+            errored = False
         except Exception as exc:
-            verdict = "INSUFFICIENT DATA"
+            verdict = "error"
             data = {"error": str(exc)}
+            errored = True
         latency_ms = (time.time() - t0) * 1000
 
-        got_dir = _map_verdict(verdict)
+        got_dir = "error" if errored else _map_verdict(verdict)
         exp_dir = case["expected_direction"]
-        passed = got_dir == exp_dir
+        passed = (not errored) and got_dir == exp_dir
 
         row = {
             "id": case["id"],
@@ -179,11 +182,12 @@ async def run_evals(
             "verdict": verdict,
             "got_direction": got_dir,
             "pass": passed,
+            "status": "error" if errored else "ok",
             "latency_ms": round(latency_ms, 1),
             "raw": data,
         }
         results.append(row)
-        status = "✓" if passed else "✗"
+        status = "!" if errored else ("✓" if passed else "✗")
         print(f"         {status}  verdict={verdict}  direction={got_dir}  ({latency_ms:.0f}ms)")
 
         # --- baseline (optional) ---
@@ -194,25 +198,30 @@ async def run_evals(
                 "expected": exp_dir,
                 "got_direction": b_dir,
                 "pass": b_dir == exp_dir,
+                "status": "error" if b_dir == "error" else "ok",
             })
 
     # --- Summary ---
-    passed_count = sum(1 for r in results if r["pass"])
-    accuracy = passed_count / total * 100
+    # Error cases are excluded from both numerator and denominator.
+    scored = [r for r in results if r["status"] != "error"]
+    error_count = total - len(scored)
+    passed_count = sum(1 for r in scored if r["pass"])
+    accuracy = passed_count / len(scored) * 100 if scored else 0.0
     avg_latency = sum(r["latency_ms"] for r in results) / total
 
     baseline_acc: Optional[float] = None
-    if run_baseline and baseline_results:
-        b_passed = sum(1 for r in baseline_results if r["pass"])
-        baseline_acc = b_passed / len(baseline_results) * 100
+    b_errors = sum(1 for r in baseline_results if r["status"] == "error")
+    b_scored = [r for r in baseline_results if r["status"] != "error"]
+    if run_baseline and b_scored:
+        baseline_acc = sum(1 for r in b_scored if r["pass"]) / len(b_scored) * 100
 
     print()
     _print_table(results)
-    print(f"\nResults:  {passed_count}/{total} passed")
+    print(f"\nResults:  {passed_count}/{len(scored)} passed ({error_count} errors excluded)")
     print(f"Accuracy: {accuracy:.1f}%")
     print(f"Avg latency: {avg_latency:.0f}ms")
     if baseline_acc is not None:
-        print(f"Baseline (no tools): {baseline_acc:.1f}%")
+        print(f"Baseline (no tools): {baseline_acc:.1f}% ({b_errors} errors excluded)")
         improvement = accuracy - baseline_acc
         sign = "+" if improvement >= 0 else ""
         print(f"Pipeline improvement: {sign}{improvement:.1f} pp over baseline")
@@ -221,6 +230,9 @@ async def run_evals(
         "run_at": datetime.utcnow().isoformat(),
         "total": total,
         "passed": passed_count,
+        "scored": len(scored),
+        "errors": error_count,
+        "baseline_errors": b_errors if run_baseline else None,
         "accuracy_pct": round(accuracy, 1),
         "avg_latency_ms": round(avg_latency, 1),
         "baseline_accuracy_pct": round(baseline_acc, 1) if baseline_acc is not None else None,

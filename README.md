@@ -602,9 +602,11 @@ Cache hits serve from Redis in ~9ms. Cache misses hit Finnhub live (300–600ms 
 
 Multi-agent pipeline evaluated on a 25-query directional-accuracy benchmark (run `python evals/run_evals.py --baseline` to reproduce):
 
-> Multi-agent pipeline: **76% directional accuracy** vs **68% single-LLM baseline** (no tool use) — **+8 pp improvement** from real-time tool grounding and calibrated adversarial debate.
+> **Superseded — see Benchmark v2 (evals/RESULTS_v2.md, in progress).** Why: the query wording leaked labels, errors were scored as correct, and the labels were opinions rather than outcomes. The v1 numbers below are kept as history only.
 
-The benchmark covers 11 clearly bullish tickers (NVDA, MSFT, AAPL...), 8 bearish scenarios (INTC, PARA, PFE...), and 6 contested HOLD cases. All 10 clearly bullish and 7/8 bearish cases resolve correctly. See [`evals/README.md`](evals/README.md) for full methodology.
+> Multi-agent pipeline (v1): **76% directional accuracy** vs **68% single-LLM baseline** (no tool use) — **+8 pp improvement** from real-time tool grounding and calibrated adversarial debate.
+
+The benchmark covers 11 clearly bullish tickers (NVDA, MSFT, AAPL...), 8 bearish scenarios (INTC, PARA, PFE...), and 6 contested HOLD cases. The v1 write-up's per-category hit counts did not match the case labels and are not reproduced. See [`evals/README.md`](evals/README.md) for full methodology.
 
 ---
 
