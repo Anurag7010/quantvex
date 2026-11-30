@@ -89,7 +89,7 @@ React frontend  →  POST /chat or /invoke  →  FastAPI (mcp_server/server.py)
 | `src/finance_mcp/edgar/`           | EDGAR HTTP client, Groq-hosted LLM supplier extractor, graph updater                                                      |
 | `src/finance_mcp/causal/`          | OLS causal beta calibration on DEPENDS_ON edges (yfinance + scipy)                                               |
 | `src/finance_mcp/verdict_history/` | SQLite verdict store + async 5d/30d accuracy tracking                                                            |
-| `src/finance_mcp/reasoning/`       | `bull_agent.py`, `bear_agent.py`, `judge_agent.py`, `orchestrator.py` — concurrent execution via asyncio         |
+| `src/finance_mcp/reasoning/`       | `bull_agent.py`, `bear_agent.py`, `judge_agent.py`, `orchestrator.py` — sequential debate, rule-based verdict       |
 | `src/finance_mcp/news/`            | NewsData.io adapter + rule-based disruption event parser                                                         |
 | `src/finance_mcp/ingestion/`       | Writes Event vertices + `IMPACTS` edges into Memgraph                                                            |
 | `connectors/`                      | Market data adapters: Finnhub (primary), Alpha Vantage (fallback), Binance WebSocket                            |
@@ -103,7 +103,7 @@ Quote requests follow: **Qdrant semantic cache → Redis snapshot → Finnhub RE
 
 ### Multi-Agent Pipeline
 
-`orchestrator.py` runs bull and bear agents concurrently with `asyncio.gather`. Each agent calls the same live tools (quote, trace_impact, news). `judge_agent.py` compares confidence scores to emit one of: `STRONG BUY / BUY / HOLD / SELL / STRONG SELL / INSUFFICIENT DATA`. Note: the bull/bear/judge verdict is rule-based (additive confidence scores plus thresholds in `_compute_verdict`), not decided by an LLM.
+`orchestrator.py` runs a sequential debate: bull agent → bear agent (attacking the bull's weakest claim) → bull rebuttal → judge. Each agent calls the same live tools (quote, trace_impact, news). `judge_agent.py` compares confidence scores to emit one of: `STRONG BUY / BUY / HOLD / SELL / STRONG SELL / INSUFFICIENT DATA`. Note: the bull/bear/judge verdict is rule-based (additive confidence scores plus thresholds in `_compute_verdict`), not decided by an LLM.
 
 ### Graph Schema (Memgraph)
 

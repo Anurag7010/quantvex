@@ -1,6 +1,7 @@
 """Point-in-time price data for Benchmark v2. Nothing dated on/after as_of may leak into features."""
 from __future__ import annotations
 
+import os
 from datetime import date
 from pathlib import Path
 
@@ -8,13 +9,14 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-START, END = "2023-06-01", "2025-09-30"
+# QV_PIT_END lets the forward test (evals/forward) read up to today; the benchmark uses the fixed default.
+START, END = "2023-06-01", os.getenv("QV_PIT_END", "2025-09-30")
 CACHE_DIR = Path(__file__).parent / "cache"
 
 
 def load_full(ticker: str) -> pd.DataFrame:
     """Reads future data. Only labels.py may call this directly."""
-    path = CACHE_DIR / f"{ticker.upper()}.csv"
+    path = CACHE_DIR / f"{ticker.upper()}_{END}.csv"
     if path.exists():
         return pd.read_csv(path, index_col=0, parse_dates=True)
     df = yf.Ticker(ticker).history(start=START, end=END, auto_adjust=True)
