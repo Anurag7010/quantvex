@@ -3,7 +3,7 @@ import numpy as np
 from statsmodels.stats.contingency_tables import mcnemar
 
 LABELS = ["BULLISH", "BEARISH", "HOLD"]
-_IDX = {l: i for i, l in enumerate(LABELS)}
+_IDX = {lab: i for i, lab in enumerate(LABELS)}
 
 
 def _codes(y_true, y_pred):

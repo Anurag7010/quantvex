@@ -1,4 +1,3 @@
-import asyncio
 import json
 import sys
 import types
@@ -32,20 +31,20 @@ def with_exit(i, entry=100.0, exit_=100.0):
 
 
 CASE = {"id": "X_2025-01-02", "ticker": "X", "as_of": "2025-01-02"}
-I = int(IDX.searchsorted(pd.Timestamp("2025-01-02")))
+T0 = int(IDX.searchsorted(pd.Timestamp("2025-01-02")))
 
 
 @pytest.mark.parametrize("ex,want", [(0.03, "BULLISH"), (-0.03, "BEARISH"), (0.01, "HOLD"), (-0.01, "HOLD")])
 def test_label_thresholds_and_entry_exit(monkeypatch, ex, want):
-    fake_data(monkeypatch, {"X": with_exit(I, 100, 100 * (1 + ex)), "SPY": flat()})
+    fake_data(monkeypatch, {"X": with_exit(T0, 100, 100 * (1 + ex)), "SPY": flat()})
     r = labels.label_case(CASE)
     assert r["label"] == want and r["excess_return"] == pytest.approx(ex)
-    assert r["entry_date"] == str(IDX[I - 1].date()) and r["exit_date"] == str(IDX[I + 29].date())
+    assert r["entry_date"] == str(IDX[T0 - 1].date()) and r["exit_date"] == str(IDX[T0 + 29].date())
 
 
 def test_excess_is_relative_to_spy(monkeypatch):
     spy = flat()
-    spy.iloc[I + 29] = 110.0  # SPY +10%, X flat -> excess -10%
+    spy.iloc[T0 + 29] = 110.0  # SPY +10%, X flat -> excess -10%
     fake_data(monkeypatch, {"X": flat(), "SPY": spy})
     assert labels.label_case(CASE)["label"] == "BEARISH"
 

@@ -156,7 +156,7 @@ def build_summary():
     dist = Counter(r["label"] for r in lab.values())
     out = ["# PIT v2 results", "", "## Label distribution", "",
            "| " + " | ".join(stats.LABELS) + " |", "|---|---|---|",
-           "| " + " | ".join(str(dist[l]) for l in stats.LABELS) + " |", ""]
+           "| " + " | ".join(str(dist[lab]) for lab in stats.LABELS) + " |", ""]
     ok, table = {}, []
     for name in SYSTEMS:
         rows = read_rows(RESULTS / f"pit_v2_{name}.jsonl")
@@ -189,7 +189,7 @@ def build_summary():
             continue
         cm = stats.confusion([r["label"] for r in good.values()], [r["pred"] for r in good.values()])
         out += ["", f"### {name}", "", "| true \\ pred | " + " | ".join(stats.LABELS) + " |", "|---|---|---|---|"]
-        out += [f"| {l} | " + " | ".join(str(int(x)) for x in cm[i]) + " |" for i, l in enumerate(stats.LABELS)]
+        out += [f"| {lab} | " + " | ".join(str(int(x)) for x in cm[i]) + " |" for i, lab in enumerate(stats.LABELS)]
     return "\n".join(out) + "\n"
 
 
