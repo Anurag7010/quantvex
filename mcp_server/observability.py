@@ -13,7 +13,7 @@ Usage
 
     # Record an agent turn
     metrics.record_agent_turn(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         prompt_tokens=1200,
         completion_tokens=350,
         latency_ms=890.0,
