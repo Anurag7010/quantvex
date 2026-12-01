@@ -225,6 +225,7 @@ def build_summary():
         ok[name] = good
         t, p = [r["label"] for r in good.values()], [r["pred"] for r in good.values()]
         if not good:
+            table.append(f"| {name} | 0 | {len(rows)} | - | - | - | - |")
             continue
         a_lo, a_hi = stats.bootstrap_ci(t, p, "accuracy")
         f_lo, f_hi = stats.bootstrap_ci(t, p, "macro_f1")
@@ -241,6 +242,8 @@ def build_summary():
     for a_, other in pairs:
         if a_ in ok and other in ok:
             ids = sorted(ok[a_].keys() & ok[other].keys())
+            if not ids:
+                continue
             ca = [ok[a_][i]["pred"] == ok[a_][i]["label"] for i in ids]
             cb = [ok[other][i]["pred"] == ok[other][i]["label"] for i in ids]
             out.append(f"- {a_} vs {other}: p = {stats.mcnemar_p(ca, cb):.4f} (n = {len(ids)})")

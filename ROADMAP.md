@@ -11,6 +11,18 @@ used to measure whether multi-agent debate actually helps.* Every claim must com
 - Branch `sprint/main` (not pushed). Worktrees `../qv-a1`, `../qv-b1`, `../qv-b2` still exist; remove after review.
 - Env: `.venv` (system site-packages + yfinance + statsmodels). `.env` is not readable by Claude; the Groq key works.
 - Groq free plan: gpt-oss-120b 200K tokens/day, 8K tokens/min. v2 LLM baselines cost 215 and 310 tokens/case.
+- Phase 2 items 5–6 started (branch `sprint/phase2`): `src/finance_mcp/reasoning/llm_agents.py` (LLM bull/bear/judge,
+  JSON output, optional point-in-time `get_features` tool, injected chat client; eval-only, not wired into the
+  orchestrator). Ablation systems `llm_tools`, `debate_notools`, `debate_tools` in `evals/pit/run.py`. Dev subset
+  `--bench v3-dev200` (seed-0 sample of 200 v3-dev cases). Results: `evals/results/pit_v3dev200_summary.md`.
+  - Zero-token systems, n = 200: qv_system 31.0% [24.5%, 37.5%], majority 48.0% [41.0%, 55.0%], momentum20 32.5%
+    [26.0%, 39.0%]; qv_system vs momentum20 McNemar p = 0.7798.
+  - LLM pilot, first 20 cases only (CIs too wide to conclude anything): llm_notools 20.0%, llm_features 10.0%,
+    llm_tools 40.0%, debate_notools 35.0%. Tokens/case: 215 / 305 / 1241 / 1095.
+  - `debate_tools`: 0 ok / 10 errors — Groq returns HTTP 400 `tool_use_failed` because gpt-oss emits its final JSON
+    as a call to a non-existent `json` tool. A prompt instruction did not fix it. Next: run the final bull/bear turn
+    without tools after the tool round, or use Groq's `response_format` / a different model, then re-pilot.
+  - Full 200 × 5 LLM systems ≈ 200 × (215+305+1241+1095+debate_tools) > 570K tokens ≈ 3+ days of free quota.
 
 ## Phase 1 — eval infrastructure — DONE 2026-12-01 (commits ddfc927, 13fe408, 2291148)
 

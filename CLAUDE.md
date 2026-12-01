@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+**Commits:** never add a `Co-Authored-By: Claude` trailer or any other Claude / Claude Code attribution to commit messages or PR descriptions.
+
 ## Project
 
 **QuantVex** — an AI-powered financial intelligence platform. A FastAPI backend exposes an MCP (Model Context Protocol) server backed by a Groq-hosted LLM (default openai/gpt-oss-120b, set via GROQ_MODEL) with tool-calling. The frontend is a React 19/TypeScript app. Infrastructure is Docker Compose.
@@ -89,7 +91,7 @@ React frontend  →  POST /chat or /invoke  →  FastAPI (mcp_server/server.py)
 | `src/finance_mcp/edgar/`           | EDGAR HTTP client, Groq-hosted LLM supplier extractor, graph updater                                                      |
 | `src/finance_mcp/causal/`          | OLS causal beta calibration on DEPENDS_ON edges (yfinance + scipy)                                               |
 | `src/finance_mcp/verdict_history/` | SQLite verdict store + async 5d/30d accuracy tracking                                                            |
-| `src/finance_mcp/reasoning/`       | `bull_agent.py`, `bear_agent.py`, `judge_agent.py`, `orchestrator.py` — sequential debate, rule-based verdict       |
+| `src/finance_mcp/reasoning/`       | `bull_agent.py`, `bear_agent.py`, `judge_agent.py`, `orchestrator.py` — sequential debate, rule-based verdict; `llm_agents.py` — LLM debate (eval only) |
 | `src/finance_mcp/news/`            | NewsData.io adapter + rule-based disruption event parser                                                         |
 | `src/finance_mcp/ingestion/`       | Writes Event vertices + `IMPACTS` edges into Memgraph                                                            |
 | `connectors/`                      | Market data adapters: Finnhub (primary), Alpha Vantage (fallback), Binance WebSocket                            |
@@ -103,7 +105,7 @@ Quote requests follow: **Qdrant semantic cache → Redis snapshot → Finnhub RE
 
 ### Multi-Agent Pipeline
 
-`orchestrator.py` runs a sequential debate: bull agent → bear agent (attacking the bull's weakest claim) → bull rebuttal → judge. Each agent calls the same live tools (quote, trace_impact, news). `judge_agent.py` compares confidence scores to emit one of: `STRONG BUY / BUY / HOLD / SELL / STRONG SELL / INSUFFICIENT DATA`. Note: the bull/bear/judge verdict is rule-based (additive confidence scores plus thresholds in `_compute_verdict`), not decided by an LLM.
+`orchestrator.py` runs a sequential debate: bull agent → bear agent (attacking the bull's weakest claim) → bull rebuttal → judge. Each agent calls the same live tools (quote, trace_impact, news). `judge_agent.py` compares confidence scores to emit one of: `STRONG BUY / BUY / HOLD / SELL / STRONG SELL / INSUFFICIENT DATA`. Note: the product verdict is still rule-based (additive confidence scores plus thresholds in `_compute_verdict`). `llm_agents.py` holds LLM bull/bear/judge agents (JSON output, optional point-in-time `get_features` tool, injected chat client); they are used only by the eval ablation (`evals/pit/run.py` systems `llm_tools`, `debate_notools`, `debate_tools`) and are not wired into the orchestrator, so there is no runtime flag yet.
 
 ### Graph Schema (Memgraph)
 
