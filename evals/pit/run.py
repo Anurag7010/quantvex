@@ -14,9 +14,10 @@ import openai
 from evals.pit import baselines, stats
 from evals.pit.cases import BENCHES, CASES, bench_cases
 from evals.pit.labels import label_case
+from finance_mcp.reasoning import llm_agents
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
-LLM = ["llm_notools", "llm_features"]
+LLM = ["llm_notools", "llm_features", "llm_tools", "debate_notools", "debate_tools"]
 RPM, TPM, DAILY_BUDGET = 25, 7000, 200_000
 TAG, ACTIVE = "v2", CASES  # set by main() from --bench
 
@@ -50,8 +51,42 @@ def _llm(fn):
     return run
 
 
+def _rchat(*a, **k):
+    """Groq chat with per-call 429 handling, so a multi-call system does not redo finished calls."""
+    return with_retry(lambda: baselines.chat(*a, **k))
+
+
+def _feats(case):
+    d = importlib.import_module("evals.pit.data")
+    return lambda t: d.features(t, case["as_of"])  # as-of bound here: the tool is point-in-time
+
+
+async def _llm_tools(case, labels):
+    t0 = time.perf_counter()
+    text, tokens, n = await llm_agents.chat_with_tools(
+        _rchat, baselines.SYSTEM_MSG, f"Ticker: {case['ticker']}\nDate: {case['as_of']}" + llm_agents.TOOL_HINT,
+        ticker=case["ticker"], features_fn=_feats(case))
+    try:
+        pred = baselines.parse_label(text)
+    except ValueError as e:
+        raise llm_agents.LLMAgentError(str(e), tokens) from e
+    return {"pred": pred, "tokens": tokens, "tool_calls": n, "latency_ms": (time.perf_counter() - t0) * 1000}
+
+
+def _debate(tools):
+    async def run(case, labels):
+        t0 = time.perf_counter()
+        r = await llm_agents.run_debate(_rchat, case["ticker"], case["as_of"], _feats(case) if tools else None)
+        return {"pred": {"NEUTRAL": "HOLD"}.get(r["verdict"], r["verdict"]), "tokens": r["tokens"],
+                "tool_calls": r["tool_calls"], "confidence": r["confidence"],
+                "bull_conf": r["bull"]["confidence"], "bear_conf": r["bear"]["confidence"],
+                "latency_ms": (time.perf_counter() - t0) * 1000}
+    return run
+
+
 SYSTEMS = {"qv_system": _qv, "majority": _maj, "always_bullish": _bull, "momentum20": _mom,
-           "llm_notools": _llm(baselines.llm_notools), "llm_features": _llm(baselines.llm_features)}
+           "llm_notools": _llm(baselines.llm_notools), "llm_features": _llm(baselines.llm_features),
+           "llm_tools": _llm_tools, "debate_notools": _debate(False), "debate_tools": _debate(True)}
 
 
 def read_rows(path):
@@ -131,7 +166,7 @@ async def run_system(name, cases, labels, state):
                 print(f"{name}: daily token limit reached; resume tomorrow.")
                 raise
             except Exception as e:
-                row.update(status="error", pred=None, error=repr(e))
+                row.update(status="error", pred=None, error=repr(e), tokens=getattr(e, "tokens", None))
             f.write(json.dumps(row) + "\n")
             f.flush()
             if name in LLM and row["status"] == "ok":
@@ -201,12 +236,14 @@ def build_summary():
     out += ["## Systems", "", "| System | n ok | n error | Accuracy [95% CI] | Macro-F1 [95% CI] | "
             "Latency p50 / p95 (ms) | Tokens/case |", "|---|---|---|---|---|---|---|", *table, ""]
     out += ["## McNemar exact test (paired correctness, cases where both ok)", ""]
-    for other in ("momentum20", "llm_features"):
-        if "qv_system" in ok and other in ok:
-            ids = sorted(ok["qv_system"].keys() & ok[other].keys())
-            ca = [ok["qv_system"][i]["pred"] == ok["qv_system"][i]["label"] for i in ids]
+    pairs = [("qv_system", "momentum20"), ("qv_system", "llm_features")] + [
+        (n, "llm_features") for n in ("llm_notools", "llm_tools", "debate_notools", "debate_tools")]
+    for a_, other in pairs:
+        if a_ in ok and other in ok:
+            ids = sorted(ok[a_].keys() & ok[other].keys())
+            ca = [ok[a_][i]["pred"] == ok[a_][i]["label"] for i in ids]
             cb = [ok[other][i]["pred"] == ok[other][i]["label"] for i in ids]
-            out.append(f"- qv_system vs {other}: p = {stats.mcnemar_p(ca, cb):.4f} (n = {len(ids)})")
+            out.append(f"- {a_} vs {other}: p = {stats.mcnemar_p(ca, cb):.4f} (n = {len(ids)})")
     out += ["", "## Confusion matrices (rows = true, cols = predicted)"]
     for name, good in ok.items():
         if not good:

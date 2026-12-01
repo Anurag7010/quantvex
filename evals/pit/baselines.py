@@ -43,7 +43,7 @@ def parse_label(text):
     return _TOKEN_MAP.get(m.group(1), m.group(1))
 
 
-async def _ask(user_msg):
+def _groq():
     global _client
     from openai import AsyncOpenAI
 
@@ -52,6 +52,20 @@ async def _ask(user_msg):
     s = get_settings()
     if _client is None:  # max_retries=0: run.py owns 429 handling
         _client = AsyncOpenAI(api_key=s.groq_api_key, base_url=s.groq_base_url, max_retries=0)
+    return _client, s
+
+
+async def chat(messages, tools=None, max_tokens=300):
+    """Raw chat call with the same settings as _ask; used by the LLM agent systems."""
+    client, s = _groq()
+    kw = {"tools": tools} if tools else {}
+    return await client.chat.completions.create(
+        model=s.groq_model, messages=messages, temperature=0,
+        extra_body={"reasoning_effort": "low", "max_completion_tokens": max_tokens}, **kw)
+
+
+async def _ask(user_msg):
+    _, s = _groq()
     t0 = time.perf_counter()
     resp = await _client.chat.completions.create(
         model=s.groq_model,
