@@ -12,7 +12,10 @@ used to measure whether multi-agent debate actually helps.* Every claim must com
 - Env: `.venv` (system site-packages + yfinance + statsmodels). `.env` is not readable by Claude; the Groq key works.
 - Groq free plan: gpt-oss-120b 200K tokens/day, 8K tokens/min. v2 LLM baselines cost 215 and 310 tokens/case.
 
-## Phase 1 — eval infrastructure (≈3 days) ← start here
+## Phase 1 — eval infrastructure — DONE 2026-12-01 (commits ddfc927, 13fe408, 2291148)
+
+v3-dev (zero-token): qv_system 30.4% [26.5, 34.6], majority 41.0%, momentum20 32.1%; McNemar p = 0.53.
+v3-test labels frozen and committed, never inspected; ledger empty. Gate: `python -m evals.pit.gate`.
 
 1. **Benchmark v3 dev/test split.** Same 40 tickers, same labelling rule (`labels.py`, unchanged), monthly dates
    (first SPY trading day, already computed):
@@ -29,7 +32,7 @@ used to measure whether multi-agent debate actually helps.* Every claim must com
    the committed results (small `evals/pit/gate.py`). Cache the yfinance CSVs with actions/cache keyed on END.
 4. Commit the split + ledger + gate **before** running anything on v3. Then run the zero-token systems on dev.
 
-## Phase 2 — real LLM agents + ablation (≈4–5 days) — the headline result
+## Phase 2 — real LLM agents + ablation (≈4–5 days) — the headline result ← start here
 
 5. Replace the additive rule with LLM bull/bear/judge agents (gpt-oss-120b, structured JSON output, tool calls to
    point-in-time `features()`), behind a flag so the rule system stays as a baseline.
