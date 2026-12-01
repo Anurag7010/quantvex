@@ -12,7 +12,7 @@ from pathlib import Path
 import openai
 
 from evals.pit import baselines, stats
-from evals.pit.cases import BENCHES, CASES, cases_for
+from evals.pit.cases import BENCHES, CASES, bench_cases
 from evals.pit.labels import label_case
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -228,8 +228,8 @@ def main(argv=None):
     if bad:
         ap.error(f"unknown systems: {bad}")
     global TAG, ACTIVE
-    TAG, dates, end = BENCHES[a.bench]
-    ACTIVE = CASES if a.bench == "v2" else cases_for(dates)
+    TAG, _, end = BENCHES[a.bench]
+    ACTIVE = CASES if a.bench == "v2" else bench_cases(a.bench)
     if end:
         importlib.import_module("evals.pit.data").END = end  # cache files are keyed by END
     cases = ACTIVE[: a.limit] if a.limit else ACTIVE

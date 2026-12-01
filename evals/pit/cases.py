@@ -1,4 +1,5 @@
 """PIT eval cases: 40 tickers x as-of dates (v2: 6 dates = 240 cases; v3 dev/test below)."""
+import random
 
 # Selected by size/liquidity at end-2024, not by 2025 performance; survivorship bias noted in Limitations.
 SECTORS = {
@@ -22,12 +23,23 @@ V3_TEST = ["2025-07-01", "2025-08-01", "2025-09-02", "2025-10-01", "2025-11-03",
            "2026-09-01", "2026-10-01"]
 # bench -> (result file tag, as-of dates, data END; None keeps data.py's default)
 BENCHES = {"v2": ("v2", DATES, None), "v3-dev": ("v3dev", V3_DEV, "2026-11-30"),
-           "v3-test": ("v3test", V3_TEST, "2026-11-30")}
+           "v3-test": ("v3test", V3_TEST, "2026-11-30"),
+           "v3-dev200": ("v3dev200", V3_DEV, "2026-11-30")}
+SUBSETS = {"v3-dev200": (200, 0)}  # bench -> (n, seed): fixed random sample of that bench's cases, kept in sample order
 
 
 def cases_for(dates):
     return [{"id": f"{t}_{d}", "ticker": t, "sector": s, "as_of": d}
             for s, ts in SECTORS.items() for t in ts for d in dates]
+
+
+def bench_cases(bench):
+    _, dates, _ = BENCHES[bench]
+    cases = cases_for(dates)
+    if bench in SUBSETS:
+        n, seed = SUBSETS[bench]
+        cases = random.Random(seed).sample(cases, n)
+    return cases
 
 
 CASES = cases_for(DATES)

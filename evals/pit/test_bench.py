@@ -28,3 +28,12 @@ def test_test_ledger_appends(monkeypatch, tmp_path):
     rows = [json.loads(x) for x in (tmp_path / "v3_test_ledger.jsonl").read_text().splitlines()]
     assert [r["systems"] for r in rows] == [["qv_system"], ["majority"]]
     assert all(r["sha"] and r["utc"] for r in rows)
+
+
+def test_dev200_is_fixed_subset_of_dev():
+    from evals.pit.cases import bench_cases
+    sub, dev = bench_cases("v3-dev200"), bench_cases("v3-dev")
+    assert len(sub) == 200 == len({c["id"] for c in sub})
+    assert {c["id"] for c in sub} <= {c["id"] for c in dev}
+    assert sub == bench_cases("v3-dev200")
+    assert BENCHES["v3-dev200"][1:] == BENCHES["v3-dev"][1:]
