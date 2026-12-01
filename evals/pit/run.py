@@ -1,21 +1,24 @@
-"""Run PIT eval: python -m evals.pit.run [--systems a,b] [--limit N]"""
+"""Run PIT eval: python -m evals.pit.run [--bench v2|v3-dev|v3-test] [--systems a,b] [--limit N]"""
 import argparse
 import asyncio
 import importlib
 import json
+import subprocess
 import time
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 import openai
 
 from evals.pit import baselines, stats
-from evals.pit.cases import CASES
+from evals.pit.cases import BENCHES, CASES, cases_for
 from evals.pit.labels import label_case
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 LLM = ["llm_notools", "llm_features"]
 RPM, TPM, DAILY_BUDGET = 25, 7000, 200_000
+TAG, ACTIVE = "v2", CASES  # set by main() from --bench
 
 
 class DailyLimit(Exception):
@@ -60,12 +63,12 @@ def read_rows(path):
 
 
 def ensure_labels():
-    path = RESULTS / "pit_v2_labels.jsonl"
+    path = RESULTS / f"pit_{TAG}_labels.jsonl"
     have = read_rows(path)
-    if all(c["id"] in have for c in CASES):
+    if all(c["id"] in have for c in ACTIVE):
         return {i: r["label"] for i, r in have.items()}
     frames, rows = {}, []
-    for c in CASES:
+    for c in ACTIVE:
         rows.append({"id": c["id"], "ticker": c["ticker"], "as_of": c["as_of"], **label_case(c, frames)})
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
     return {r["id"]: r["label"] for r in rows}
@@ -110,7 +113,7 @@ async def with_retry(call):
 
 
 async def run_system(name, cases, labels, state):
-    path = RESULTS / f"pit_v2_{name}.jsonl"
+    path = RESULTS / f"pit_{TAG}_{name}.jsonl"
     done = {i for i, r in read_rows(path).items() if r["status"] == "ok"}
     toks = [r["tokens"] for r in read_rows(path).values() if r["status"] == "ok" and r.get("tokens")]
     pacer = Pacer() if name in LLM else None
@@ -140,11 +143,32 @@ async def run_system(name, cases, labels, state):
 def _project(name, toks, state):
     m = sum(toks) / len(toks)
     state[name] = m
-    print(f"{name}: mean {m:.0f} tokens/case, projected {m * len(CASES):.0f} total "
-          f"({100 * m * len(CASES) / DAILY_BUDGET:.0f}% of {DAILY_BUDGET // 1000}K/day budget)")
+    print(f"{name}: mean {m:.0f} tokens/case, projected {m * len(ACTIVE):.0f} total "
+          f"({100 * m * len(ACTIVE) / DAILY_BUDGET:.0f}% of {DAILY_BUDGET // 1000}K/day budget)")
     if all(n in state for n in state["_llm"]) and len(state["_llm"]) > 1:
-        tot = sum(state[n] for n in state["_llm"]) * len(CASES)
+        tot = sum(state[n] for n in state["_llm"]) * len(ACTIVE)
         print(f"combined: projected {tot:.0f} total ({100 * tot / DAILY_BUDGET:.0f}% of {DAILY_BUDGET // 1000}K/day budget)")
+
+
+def git_sha():
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def _freeze_check():
+    """v3-test may only run on a committed system; every run is logged in the ledger."""
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", "src", "evals/pit"],
+                           capture_output=True, text=True, check=True).stdout.strip()
+    if dirty:
+        raise SystemExit(f"v3-test needs a clean, committed system; uncommitted changes:\n{dirty}")
+
+
+def log_test_run(names):
+    with (RESULTS / "v3_test_ledger.jsonl").open("a") as f:
+        f.write(json.dumps({"sha": git_sha(), "systems": names,
+                            "utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}) + "\n")
 
 
 def _pct(x):
@@ -152,14 +176,14 @@ def _pct(x):
 
 
 def build_summary():
-    lab = read_rows(RESULTS / "pit_v2_labels.jsonl")
+    lab = read_rows(RESULTS / f"pit_{TAG}_labels.jsonl")
     dist = Counter(r["label"] for r in lab.values())
-    out = ["# PIT v2 results", "", "## Label distribution", "",
+    out = [f"# PIT {TAG} results", "", f"git SHA: {git_sha()}", "", "## Label distribution", "",
            "| " + " | ".join(stats.LABELS) + " |", "|---|---|---|",
            "| " + " | ".join(str(dist[lab]) for lab in stats.LABELS) + " |", ""]
     ok, table = {}, []
     for name in SYSTEMS:
-        rows = read_rows(RESULTS / f"pit_v2_{name}.jsonl")
+        rows = read_rows(RESULTS / f"pit_{TAG}_{name}.jsonl")
         if not rows:
             continue
         good = {i: r for i, r in rows.items() if r["status"] == "ok"}
@@ -195,6 +219,7 @@ def build_summary():
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument("--bench", default="v2", choices=list(BENCHES))
     ap.add_argument("--systems", default=",".join(SYSTEMS))
     ap.add_argument("--limit", type=int)
     a = ap.parse_args(argv)
@@ -202,8 +227,16 @@ def main(argv=None):
     bad = [n for n in names if n not in SYSTEMS]
     if bad:
         ap.error(f"unknown systems: {bad}")
-    cases = CASES[: a.limit] if a.limit else CASES
+    global TAG, ACTIVE
+    TAG, dates, end = BENCHES[a.bench]
+    ACTIVE = CASES if a.bench == "v2" else cases_for(dates)
+    if end:
+        importlib.import_module("evals.pit.data").END = end  # cache files are keyed by END
+    cases = ACTIVE[: a.limit] if a.limit else ACTIVE
     RESULTS.mkdir(parents=True, exist_ok=True)
+    if a.bench == "v3-test":
+        _freeze_check()
+        log_test_run(names)
     labels = ensure_labels()
     print("label distribution:", dict(Counter(labels.values())))
     state = {"_llm": [n for n in names if n in LLM]}
@@ -216,8 +249,9 @@ def main(argv=None):
         asyncio.run(go())
     except DailyLimit:
         pass
-    (RESULTS / "pit_v2_summary.md").write_text(build_summary())
-    print(f"wrote {RESULTS / 'pit_v2_summary.md'}")
+    out = RESULTS / f"pit_{TAG}_summary.md"
+    out.write_text(build_summary())
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":
