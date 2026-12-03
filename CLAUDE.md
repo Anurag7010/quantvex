@@ -53,7 +53,7 @@ cd infra && docker-compose up -d
 # Start Memgraph (required for supply chain graph)
 cd docker && docker-compose -f memgraph-docker-compose.yml up -d
 
-# Seed the supply chain graph (57 companies, 20 commodities, 100+ edges)
+# Seed the supply chain graph (62 companies, 20 commodities, 69 DEPENDS_ON + 53 REQUIRES edges)
 python scripts/seed_production_data.py
 
 # Verify all services are healthy
@@ -75,7 +75,7 @@ React frontend  →  POST /chat or /invoke  →  FastAPI (mcp_server/server.py)
                    calling loop)                   ↓
                         └──────────────────→ services + connectors
                                                    ↓
-                                     Memgraph / Redis / Qdrant
+                                     Memgraph / Redis
 ```
 
 ### Key Modules
@@ -96,12 +96,12 @@ React frontend  →  POST /chat or /invoke  →  FastAPI (mcp_server/server.py)
 | `src/finance_mcp/ingestion/`       | Writes Event vertices + `IMPACTS` edges into Memgraph                                                            |
 | `connectors/`                      | Market data adapters: Finnhub (primary), Alpha Vantage (fallback), Binance WebSocket                            |
 | `cache/redis_client.py`            | Hot quote snapshot cache                                                                                        |
-| `cache/qdrant_client.py`           | Semantic cache (sentence-transformers, threshold 0.86)                                                          |
+| `cache/qdrant_client.py`           | Exact-match Redis query cache (SHA-256 key; the name is historical, Qdrant is unused)                              |
 | `frontend/src/services/api.ts`     | Typed Axios API client                                                                                          |
 
 ### Data / Cache Waterfall
 
-Quote requests follow: **Qdrant semantic cache → Redis snapshot → Finnhub REST → Alpha Vantage REST**.
+Quote requests follow: **Redis query cache (exact match) → Redis snapshot → Finnhub REST → Alpha Vantage REST**.
 
 ### Multi-Agent Pipeline
 
