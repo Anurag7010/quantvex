@@ -73,7 +73,9 @@ def _conviction(confidence: float) -> str:
 
 async def _llm_overlay(chat: Chat, ticker: str, bull_case: AgentOutput, bear_case: AgentOutput) -> Dict[str, Any]:
     """LLM debate over the live evidence the rule agents gathered; returns the response fields it replaces."""
-    evidence = "\nEvidence:\n- " + "\n- ".join(dict.fromkeys(s[:220] for s in bull_case.signals + bear_case.signals))
+    signals = dict.fromkeys(x[:220] for x in bull_case.signals + bear_case.signals)
+    evidence = ("\nUse only the evidence below; do not add facts from memory. If it is thin, lower your confidence."
+                "\nEvidence:\n- " + "\n- ".join(signals))
     d = await run_debate(chat, ticker, date.today().isoformat(), evidence=evidence)
     bull, bear, confidence = d["bull"], d["bear"], d["confidence"]
     verdict, pct = _LLM_VERDICT[d["verdict"]], round(confidence * 100, 1)
@@ -143,7 +145,8 @@ async def run_multi_agent_analysis(query: str, ticker: str | None = None, chat: 
         "time_horizon": judge.time_horizon,
         "generated_at": judge.generated_at,
     }
-    if chat and resolved_ticker:
+    # no live evidence: an LLM would fill the gap with invented facts, so INSUFFICIENT DATA stands
+    if chat and resolved_ticker and judge.verdict != "INSUFFICIENT DATA":
         try:
             llm = await _llm_overlay(chat, resolved_ticker, bull_case, bear_case)
         except Exception as exc:  # LLM output, network or quota: the rule verdict is still valid

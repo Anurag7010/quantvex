@@ -22,9 +22,9 @@ async def broken(*a, **k):
     raise RuntimeError("429")
 
 
-async def run(chat, ticker="AAPL"):
+async def run(chat, ticker="AAPL", confidence=0.5):
     def out(side):
-        return AgentOutput(stance=side, reasoning="rule", signals=["Latest quote is 123.45"], confidence=0.5)
+        return AgentOutput(stance=side, reasoning="rule", signals=["Latest quote is 123.45"], confidence=confidence)
 
     with patch.object(orchestrator, "run_bull_agent", AsyncMock(return_value=out("bull"))), \
             patch.object(orchestrator, "run_bear_agent", AsyncMock(return_value=out("bear"))):
@@ -44,6 +44,11 @@ async def test_llm_verdict_replaces_rules_and_keeps_shape():
 async def test_llm_failure_falls_back_to_rule_verdict():
     rules, r = await run(None), await run(broken)
     assert r["engine"] == "rules_fallback" and r["verdict"] == rules["verdict"] and r["summary"] == rules["summary"]
+
+
+async def test_llm_never_overrides_insufficient_data():
+    r = await run(llm, confidence=0.2)
+    assert r["verdict"] == "INSUFFICIENT DATA" and r["engine"] == "rules"
 
 
 @pytest.mark.parametrize("on,key,built", [(False, "k", False), (True, "", False), (True, "k", True)])
