@@ -100,3 +100,23 @@ def test_run_resume_skips_ok_and_excludes_errors(monkeypatch, tmp_path):
     calls.clear()
     run.main(["--systems", "qv_system"])
     assert calls == ["B_2025-01-02"]
+
+
+def test_clustered_ci_is_wider_when_dates_move_together():
+    g = [str(i // 20) for i in range(200)]
+    t = ["BULLISH"] * 200
+    p = ["BULLISH" if i // 20 % 2 else "HOLD" for i in range(200)]
+    lo, hi = stats.bootstrap_ci(t, p)
+    clo, chi = stats.bootstrap_ci(t, p, groups=g)
+    assert chi - clo > 2 * (hi - lo)
+
+
+def test_summary_counts_errors_as_wrong(monkeypatch, tmp_path):
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "TAG", "v2")
+    base = {"as_of": "d", "label": "HOLD", "latency_ms": 1.0}
+    ok, err = {**base, "status": "ok", "pred": "HOLD"}, {**base, "status": "error", "pred": None}
+    for n, rows in {"debate_tools": [ok, err], "llm_tools": [ok, ok]}.items():
+        (tmp_path / f"pit_v2_{n}.jsonl").write_text("".join(json.dumps({**r, "id": str(i)}) + "\n" for i, r in enumerate(rows)))
+    s = run.build_summary()
+    assert "| 50.0% |" in s and "debate_tools vs llm_tools" in s and "n = 2, 50.0% vs 100.0%, primary" in s

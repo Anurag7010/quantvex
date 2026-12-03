@@ -31,13 +31,18 @@ def macro_f1(y_true, y_pred):
     return float(_metrics(confusion(y_true, y_pred))[1])
 
 
-def bootstrap_ci(y_true, y_pred, metric="accuracy", n_boot=10_000, seed=0):
-    """95% percentile bootstrap over cases. metric: 'accuracy' | 'macro_f1'."""
+def bootstrap_ci(y_true, y_pred, metric="accuracy", n_boot=10_000, seed=0, groups=None):
+    """95% percentile bootstrap over cases, or over whole groups (e.g. dates). metric: 'accuracy' | 'macro_f1'."""
     c = _codes(y_true, y_pred)
-    idx = np.random.default_rng(seed).integers(0, len(c), (n_boot, len(c)))
-    s = c[idx]
-    cm = np.stack([(s == k).sum(1) for k in range(9)], 1).reshape(n_boot, 3, 3)
-    v = _metrics(cm)[0 if metric == "accuracy" else 1]
+    rng = np.random.default_rng(seed)
+    if groups is None:
+        s = c[rng.integers(0, len(c), (n_boot, len(c)))]
+        cm = np.stack([(s == k).sum(1) for k in range(9)], 1)
+    else:
+        g = np.unique(groups, return_inverse=True)[1]
+        per = np.stack([np.bincount(c[g == i], minlength=9) for i in range(g.max() + 1)])
+        cm = per[rng.integers(0, len(per), (n_boot, len(per)))].sum(1)
+    v = _metrics(cm.reshape(n_boot, 3, 3))[0 if metric == "accuracy" else 1]
     return float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))
 
 

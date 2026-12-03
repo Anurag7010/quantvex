@@ -1,22 +1,22 @@
 """LLM bull / bear / judge agents (structured JSON, optional get_features tool).
 
 Dependencies are injected so this module stays independent of evals/ and of any HTTP client:
-- chat(messages, tools, max_tokens) -> OpenAI-shaped response (choices[0].message, usage.total_tokens)
+- chat(messages, tools, max_tokens, tool_choice) -> OpenAI-shaped response (choices[0].message, usage.total_tokens)
 - features_fn(ticker) -> dict of point-in-time features; the caller binds the as-of date.
 Invalid model output raises LLMAgentError; it is never mapped to a neutral verdict.
 """
 from __future__ import annotations
 
-import asyncio
 import json
 import re
+import time
 from typing import Any, Awaitable, Callable
 
 Chat = Callable[..., Awaitable[Any]]
 FeaturesFn = Callable[[str], dict]
 
 VERDICTS = ("BULLISH", "NEUTRAL", "BEARISH")
-MAX_TOOL_ROUNDS = 2
+SIDE_TOKENS = 400
 TASK = ("Question: will the stock beat SPY by more than 2% over the next 30 trading days after the given date? "
         "Use only information available as of that date. ")
 _AGENT_SYS = ("You are the {side} analyst in a stock debate. " + TASK +
@@ -29,7 +29,7 @@ JUDGE_SYS = ("You are the judge of a stock debate. " + TASK +
              "Weigh the bull and bear cases. BULLISH = beats SPY by >2%, BEARISH = trails SPY by >2%, "
              "NEUTRAL = neither. Reply with only JSON: "
              '{"verdict":"BULLISH|NEUTRAL|BEARISH","confidence":<0-1>,"rationale":"<=40 words"}')
-TOOL_HINT = "\nYou may call get_features for point-in-time price features (the stock or SPY)."
+TOOL_HINT = "\nCall get_features for point-in-time price features (the stock and SPY)."
 
 GET_FEATURES_TOOL = {
     "type": "function",
@@ -84,92 +84,127 @@ def _run_tool(call: Any, allowed: set[str], features_fn: FeaturesFn) -> str:
         return json.dumps({"error": str(e)})
 
 
-async def chat_with_tools(chat: Chat, system: str, user: str, *, ticker: str,
-                          features_fn: FeaturesFn | None = None, max_tokens: int = 300) -> tuple[str, int, int]:
-    """Run one model turn, executing get_features calls. Returns (final text, total tokens, tool calls)."""
-    messages: list[dict] = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-    tools = [GET_FEATURES_TOOL] if features_fn else None
-    tokens = n_calls = 0
-    for _ in range(MAX_TOOL_ROUNDS + 1):
-        resp = await chat(messages, tools=tools, max_tokens=max_tokens)
-        tokens += getattr(getattr(resp, "usage", None), "total_tokens", 0) or 0
-        choice = resp.choices[0]
-        msg = choice.message
-        calls = getattr(msg, "tool_calls", None) or []
-        if not calls:
-            if getattr(choice, "finish_reason", None) == "length":
-                raise LLMAgentError("output truncated (max tokens)", tokens)
-            return msg.content or "", tokens, n_calls
-        if not features_fn:
-            raise LLMAgentError("tool call without tools enabled", tokens)
-        messages.append({"role": "assistant", "content": msg.content or "",
-                         "tool_calls": [{"id": c.id, "type": "function",
-                                         "function": {"name": c.function.name, "arguments": c.function.arguments}}
-                                        for c in calls]})
-        for c in calls:
-            n_calls += 1
-            messages.append({"role": "tool", "tool_call_id": c.id,
-                             "content": _run_tool(c, {ticker.upper(), "SPY"}, features_fn)})
-    raise LLMAgentError(f"still calling tools after {MAX_TOOL_ROUNDS} rounds", tokens)
+def _tokens(resp: Any) -> int:
+    return getattr(getattr(resp, "usage", None), "total_tokens", 0) or 0
 
 
-def _case_msg(ticker: str, as_of: str, tools: bool) -> str:
-    return f"Ticker: {ticker}\nDate: {as_of}" + (TOOL_HINT if tools else "")
+async def ask(chat: Chat, role: str, system: str, user: str, *, trace: list, max_tokens: int = 300) -> str:
+    """One call without tools; appends a trace step."""
+    t0 = time.perf_counter()
+    resp = await chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                      tools=None, max_tokens=max_tokens)
+    trace.append(_step(role, resp, t0))
+    choice = resp.choices[0]
+    if getattr(choice, "finish_reason", None) == "length":
+        raise LLMAgentError(f"{role}: output truncated (max tokens)", spent(trace))
+    return choice.message.content or ""
 
 
-async def run_side(chat: Chat, side: str, ticker: str, as_of: str,
-                   features_fn: FeaturesFn | None = None) -> dict:
-    """Bull or bear case: {stance, confidence, reasoning, signals, tokens, tool_calls}."""
-    system = BULL_SYS if side == "bull" else BEAR_SYS
-    text, tokens, n = await chat_with_tools(chat, system, _case_msg(ticker, as_of, bool(features_fn)),
-                                            ticker=ticker, features_fn=features_fn, max_tokens=400)
+def _step(role: str, resp: Any, t0: float, **extra: Any) -> dict:
+    return {"role": role, "tokens": _tokens(resp), "latency_ms": round((time.perf_counter() - t0) * 1000), **extra}
+
+
+def spent(trace: list) -> int:
+    return sum(s["tokens"] for s in trace)
+
+
+async def lookup(chat: Chat, role: str, system: str, user: str, *, ticker: str, features_fn: FeaturesFn,
+                 trace: list) -> str:
+    """Forced get_features call; returns the results as text to put in a fresh prompt.
+
+    Results are not replayed as tool messages: without tools offered, gpt-oss then asks for SPY again and Groq
+    answers HTTP 400. Any of {ticker, SPY} the model did not request is added, so every agent gets the same facts.
+    """
+    t0 = time.perf_counter()
+    resp = await chat([{"role": "system", "content": system}, {"role": "user", "content": user + TOOL_HINT}],
+                      tools=[GET_FEATURES_TOOL], max_tokens=300, tool_choice="required")
+    calls = getattr(resp.choices[0].message, "tool_calls", None) or []
+    allowed = {ticker.upper(), "SPY"}
+    requested = [_requested(c) for c in calls]
+    facts = {t: _run_tool(c, allowed, features_fn) for c, t in zip(calls, requested) if t in allowed}
+    added = [t for t in (ticker.upper(), "SPY") if t not in facts]
+    for t in added:
+        facts[t] = json.dumps(features_fn(t), separators=(",", ":"), default=str)
+    trace.append(_step(f"{role}_lookup", resp, t0, requested=requested, auto_added=added))
+    return "\nFeatures: " + " ".join(f"{t}={facts[t]}" for t in sorted(allowed, key=lambda t: t == "SPY"))
+
+
+def _requested(call: Any) -> str:
+    try:
+        if call.function.name != "get_features":
+            return f"unknown tool {call.function.name}"
+        return str(json.loads(call.function.arguments or "{}").get("ticker", "")).upper()
+    except (ValueError, AttributeError):
+        return "invalid arguments"
+
+
+def _case_msg(ticker: str, as_of: str) -> str:
+    return f"Ticker: {ticker}\nDate: {as_of}"
+
+
+def tool_calls(trace: list) -> int:
+    return sum(len(s.get("requested", [])) for s in trace)
+
+
+def _parse_side(side: str, text: str, trace: list) -> dict:
     try:
         o = parse_json(text)
         signals = o.get("signals") or []
         if not isinstance(signals, list):
             raise ValueError("signals must be a list")
-        out = {"stance": side, "confidence": _confidence(o["confidence"]),
-               "reasoning": " ".join(str(o.get("reasoning", "")).split()[:60]),
-               "signals": [str(s) for s in signals][:6]}
+        return {"stance": side, "confidence": _confidence(o["confidence"]),
+                "reasoning": " ".join(str(o.get("reasoning", "")).split()[:60]),
+                "signals": [str(s) for s in signals][:6]}
     except (ValueError, KeyError, TypeError) as e:
-        raise LLMAgentError(f"{side}: invalid output: {e}", tokens) from e
-    return {**out, "tokens": tokens, "tool_calls": n}
+        raise LLMAgentError(f"{side}: invalid output: {e}", spent(trace)) from e
 
 
-async def run_judge(chat: Chat, ticker: str, as_of: str, bull: dict, bear: dict) -> dict:
-    """{verdict, confidence, rationale, tokens}. The judge sees only the two cases, no tools."""
-    def brief(c: dict) -> str:
-        return json.dumps({k: c[k] for k in ("confidence", "reasoning", "signals")}, separators=(",", ":"))
+def _brief(c: dict) -> str:
+    return json.dumps({k: c[k] for k in ("confidence", "reasoning", "signals")}, separators=(",", ":"))
 
-    user = f"Ticker: {ticker}\nDate: {as_of}\nBull: {brief(bull)}\nBear: {brief(bear)}"
-    text, tokens, _ = await chat_with_tools(chat, JUDGE_SYS, user, ticker=ticker, max_tokens=300)
+
+async def run_judge(chat: Chat, ticker: str, as_of: str, bull: dict, bear: dict, rebuttal: dict,
+                    trace: list) -> dict:
+    """{verdict, confidence, rationale}. The judge sees only the arguments, no features."""
+    user = (f"{_case_msg(ticker, as_of)}\nBull: {_brief(bull)}\nBear: {_brief(bear)}"
+            f"\nBull rebuttal: {_brief(rebuttal)}")
+    text = await ask(chat, "judge", JUDGE_SYS, user, trace=trace)
     try:
         o = parse_json(text)
         verdict = str(o["verdict"]).strip().upper()
         if verdict not in VERDICTS:
             raise ValueError(f"bad verdict {o['verdict']!r}")
-        out = {"verdict": verdict, "confidence": _confidence(o["confidence"]),
-               "rationale": str(o.get("rationale", ""))}
+        return {"verdict": verdict, "confidence": _confidence(o["confidence"]),
+                "rationale": str(o.get("rationale", ""))}
     except (ValueError, KeyError, TypeError) as e:
-        raise LLMAgentError(f"judge: invalid output: {e}", tokens) from e
-    return {**out, "tokens": tokens}
+        raise LLMAgentError(f"judge: invalid output: {e}", spent(trace)) from e
 
 
-async def run_debate(chat: Chat, ticker: str, as_of: str, features_fn: FeaturesFn | None = None) -> dict:
-    """Bull and bear (concurrently), then judge. `tokens` sums every call; errors carry tokens spent so far."""
-    res = await asyncio.gather(run_side(chat, "bull", ticker, as_of, features_fn),
-                               run_side(chat, "bear", ticker, as_of, features_fn), return_exceptions=True)
-    spent = sum(r["tokens"] if isinstance(r, dict) else getattr(r, "tokens", 0) for r in res)
-    for r in res:
-        if isinstance(r, BaseException):
-            if isinstance(r, LLMAgentError):
-                raise LLMAgentError(str(r), spent) from r
-            raise r
-    bull, bear = res
-    try:
-        judge = await run_judge(chat, ticker, as_of, bull, bear)
-    except LLMAgentError as e:
-        raise LLMAgentError(str(e), spent + e.tokens) from e
-    return {"verdict": judge["verdict"], "confidence": judge["confidence"], "rationale": judge["rationale"],
-            "bull": bull, "bear": bear, "tokens": spent + judge["tokens"],
-            "tool_calls": bull["tool_calls"] + bear["tool_calls"]}
+async def run_debate(chat: Chat, ticker: str, as_of: str, features_fn: FeaturesFn | None = None,
+                     evidence: str = "") -> dict:
+    """Bull -> bear (attacks bull) -> bull rebuttal -> judge. Errors carry the tokens spent so far.
+
+    features_fn: both sides look features up with the tool. evidence: text given to both sides instead.
+    """
+    trace: list[dict] = []
+    case = _case_msg(ticker, as_of) + evidence
+
+    async def facts(role: str, system: str) -> str:
+        if not features_fn:
+            return ""
+        return await lookup(chat, role, system, case, ticker=ticker, features_fn=features_fn, trace=trace)
+
+    bull_facts = await facts("bull", BULL_SYS)
+    bull = _parse_side("bull", await ask(chat, "bull", BULL_SYS, case + bull_facts, trace=trace,
+                                         max_tokens=SIDE_TOKENS), trace)
+    bear_facts = await facts("bear", BEAR_SYS)
+    bear = _parse_side("bear", await ask(
+        chat, "bear", BEAR_SYS, f"{case}{bear_facts}\nBull case to attack: {_brief(bull)}", trace=trace,
+        max_tokens=SIDE_TOKENS), trace)
+    rebuttal = _parse_side("bull", await ask(
+        chat, "bull_rebuttal", BULL_SYS,
+        f"{case}{bull_facts}\nYour case: {_brief(bull)}\nBear attack: {_brief(bear)}\nRebut it or concede.",
+        trace=trace, max_tokens=SIDE_TOKENS), trace)
+    judge = await run_judge(chat, ticker, as_of, bull, bear, rebuttal, trace)
+    return {**judge, "bull": bull, "bear": bear, "rebuttal": rebuttal, "tokens": spent(trace),
+            "tool_calls": tool_calls(trace), "trace": trace}

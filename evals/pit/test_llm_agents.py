@@ -23,8 +23,9 @@ class FakeChat:
     def __init__(self, script):
         self.script, self.seen = script, []
 
-    async def __call__(self, messages, tools=None, max_tokens=300):
+    async def __call__(self, messages, tools=None, max_tokens=300, tool_choice=None):
         self.seen.append((messages, tools))
+        self.choices = getattr(self, "choices", []) + [tool_choice]
         sys = messages[0]["content"]
         role = "bull" if "bull analyst" in sys else "bear" if "bear analyst" in sys else "judge"
         return self.script[role].pop(0)
@@ -46,72 +47,83 @@ def test_parse_json_tolerates_fences_and_prose():
             la.parse_json(bad)
 
 
-def test_debate_sums_tokens_and_maps_verdict():
-    chat = FakeChat({"bull": [resp(SIDE % ("bull", 0.7), 100)], "bear": [resp(SIDE % ("bear", 0.4), 120)],
-                     "judge": [resp(JUDGE % "neutral", 80)]})
+def sides(bull="0.7", bear="0.4", judge="neutral", facts=False):
+    look = [resp(None, 50, [call("aapl")])] if facts else []
+    return FakeChat({"bull": look + [resp(SIDE % ("bull", bull), 100), resp(SIDE % ("bull", "0.6"), 90)],
+                     "bear": look[:] + [resp(SIDE % ("bear", bear), 120)], "judge": [resp(JUDGE % judge, 80)]})
+
+
+def test_debate_order_tokens_and_verdict():
+    chat = sides()
     r = go(la.run_debate(chat, "AAPL", "2025-01-02"))
-    assert r["verdict"] == "NEUTRAL" and r["tokens"] == 300 and r["tool_calls"] == 0
-    assert r["bull"]["confidence"] == 0.7 and r["bear"]["confidence"] == 0.4
+    assert r["verdict"] == "NEUTRAL" and r["tokens"] == 390 and r["tool_calls"] == 0
+    assert [t["role"] for t in r["trace"]] == ["bull", "bear", "bull_rebuttal", "judge"]
     assert all(tools is None for _, tools in chat.seen)
-    judge_user = chat.seen[-1][0][1]["content"]
-    assert "Bull:" in judge_user and "Bear:" in judge_user
+    users = [m[1]["content"] for m, _ in chat.seen]
+    assert "Bull case to attack" in users[1] and "Bear attack" in users[2] and "Bull rebuttal" in users[3]
 
 
-def test_tool_call_loop_executes_point_in_time_tool():
+def test_tool_protocol_forced_call_then_fresh_prompt_with_spy_added():
     asked = []
 
     def feats(t):
         asked.append(t)
         return {"ret_20d": 0.01}
 
-    chat = FakeChat({"bull": [resp(None, 50, [call("aapl"), call("SPY", "c2")]), resp(SIDE % ("bull", 0.5), 60)],
-                     "bear": [resp(None, 40, [call("MSFT")]), resp(SIDE % ("bear", 0.5), 30)],
-                     "judge": [resp(JUDGE % "BULLISH", 20)]})
+    chat = sides(facts=True)
     r = go(la.run_debate(chat, "AAPL", "2025-01-02", feats))
-    assert r["verdict"] == "BULLISH" and r["tokens"] == 200 and r["tool_calls"] == 3
-    assert asked == ["AAPL", "SPY"]  # MSFT is refused: only the case ticker or SPY
-    bear_msgs = [m for m, _ in chat.seen if "bear analyst" in m[0]["content"]][-1]
-    assert "error" in json.loads(bear_msgs[-1]["content"])
-    assert bear_msgs[-2]["tool_calls"][0]["function"]["name"] == "get_features"
+    assert asked == ["AAPL", "SPY"] * 2 and r["tool_calls"] == 2 and r["tokens"] == 490
+    assert r["trace"][0]["requested"] == ["AAPL"] and r["trace"][0]["auto_added"] == ["SPY"]
+    assert [c for c in chat.choices if c] == ["required", "required"]
+    for messages, tools in chat.seen:
+        assert len(messages) == 2 and all("tool_calls" not in m for m in messages)  # no replayed tool turns
+    assert "SPY={" in chat.seen[1][0][1]["content"] and "SPY={" in chat.seen[4][0][1]["content"]
+
+
+def test_other_tickers_are_refused():
+    asked = []
+    chat = FakeChat({"judge": [resp(None, 5, [call("MSFT")])]})
+    facts = go(la.lookup(chat, "x", "s", "u", ticker="AAPL", trace=[],
+                         features_fn=lambda t: asked.append(t) or {"a": 1}))
+    assert asked == ["AAPL", "SPY"] and "MSFT" not in facts
 
 
 @pytest.mark.parametrize("judge", [JUDGE % "BUY", "I think it goes up", '{"verdict":"BULLISH","confidence":3}'])
 def test_invalid_judge_output_is_error_not_neutral(judge):
-    chat = FakeChat({"bull": [resp(SIDE % ("bull", 0.7), 100)], "bear": [resp(SIDE % ("bear", 0.4), 100)],
-                     "judge": [resp(judge, 50)]})
+    chat = sides()
+    chat.script["judge"] = [resp(judge, 50)]
     with pytest.raises(la.LLMAgentError) as e:
         go(la.run_debate(chat, "AAPL", "2025-01-02"))
-    assert e.value.tokens == 250
+    assert e.value.tokens == 360
 
 
-def test_invalid_side_and_runaway_tools_and_truncation_are_errors():
-    chat = FakeChat({"bull": [resp("nope", 10)], "bear": [resp(SIDE % ("bear", 0.4), 15)]})
+def test_invalid_side_and_truncation_are_errors():
     with pytest.raises(la.LLMAgentError) as e:
-        go(la.run_debate(chat, "AAPL", "2025-01-02"))
-    assert e.value.tokens == 25
-    loop = FakeChat({"bull": [resp(None, 5, [call("AAPL")]) for _ in range(5)]})
-    with pytest.raises(la.LLMAgentError, match="still calling tools") as e:
-        go(la.run_side(loop, "bull", "AAPL", "2025-01-02", lambda t: {}))
-    assert e.value.tokens == 5 * (la.MAX_TOOL_ROUNDS + 1)
+        go(la.run_debate(FakeChat({"bull": [resp("nope", 10)]}), "AAPL", "2025-01-02"))
+    assert e.value.tokens == 10
     cut = FakeChat({"bull": [resp('{"stance":', 300, finish="length")]})
     with pytest.raises(la.LLMAgentError, match="truncated"):
-        go(la.run_side(cut, "bull", "AAPL", "2025-01-02"))
+        go(la.run_debate(cut, "AAPL", "2025-01-02"))
 
 
 def test_run_systems_with_fake_chat(monkeypatch):
-    chat = FakeChat({"bull": [resp(None, 10, [call("AAPL")]), resp(SIDE % ("bull", 0.7), 10)],
-                     "bear": [resp(SIDE % ("bear", 0.2), 10)], "judge": [resp(JUDGE % "NEUTRAL", 10)]})
-    monkeypatch.setattr(run.baselines, "chat", chat)
+    monkeypatch.setattr(run, "PACER", run.Pacer())
+    monkeypatch.setattr(run.baselines, "chat", sides(facts=True))
     monkeypatch.setattr(run, "_feats", lambda case: lambda t: {"ret_20d": 0.0})
     case = {"ticker": "AAPL", "as_of": "2025-01-02"}
     r = go(run.SYSTEMS["debate_tools"](case, {}))
-    assert r["pred"] == "HOLD" and r["tokens"] == 40 and r["tool_calls"] == 1
+    assert r["pred"] == "HOLD" and r["tokens"] == 490 and len(r["trace"]) == 6
 
-    async def single(messages, tools=None, max_tokens=300):
-        if messages[-1]["role"] == "user":
-            return resp(None, 30, [call("SPY")])
-        return resp("BEARISH", 40)
+    async def single(messages, tools=None, max_tokens=300, tool_choice=None):
+        return resp(None, 30, [call("SPY")]) if tools else resp("BEARISH", 40)
 
     monkeypatch.setattr(run.baselines, "chat", single)
     r = go(run.SYSTEMS["llm_tools"](case, {}))
     assert r["pred"] == "BEARISH" and r["tokens"] == 70 and r["tool_calls"] == 1
+
+    async def recall(messages, **k):
+        return resp('{"label":"HOLD","remembers":false,"confidence":0.2}', 40)
+
+    monkeypatch.setattr(run.baselines, "chat", recall)
+    r = go(run.SYSTEMS["llm_recall"](case, {}))
+    assert r["pred"] == "HOLD" and r["remembers"] is False

@@ -1,6 +1,6 @@
 # PIT v3dev200 results
 
-git SHA: 2ca63e2a0007c12486b8b678a51576604a209a17
+git SHA: 18e142b171a9803b8dd041c46c0e6c8e917cfa1a
 
 ## Label distribution
 
@@ -20,7 +20,7 @@ git SHA: 2ca63e2a0007c12486b8b678a51576604a209a17
 | llm_features | 20 | 0 | 10.0% [0.0%, 25.0%] | 0.078 [0.000, 0.167] | 351 / 558 | 305 |
 | llm_tools | 20 | 0 | 40.0% [20.0%, 60.0%] | 0.278 [0.130, 0.436] | 1485 / 7587 | 1241 |
 | debate_notools | 20 | 0 | 35.0% [15.0%, 55.0%] | 0.335 [0.137, 0.519] | 1438 / 1710 | 1095 |
-| debate_tools | 0 | 10 | - | - | - | - |
+| debate_tools | 4 | 16 | 25.0% [0.0%, 75.0%] | 0.167 [0.000, 0.333] | 5484 / 14040 | 2018 |
 
 ## McNemar exact test (paired correctness, cases where both ok)
 
@@ -29,6 +29,7 @@ git SHA: 2ca63e2a0007c12486b8b678a51576604a209a17
 - llm_notools vs llm_features: p = 0.6875 (n = 20)
 - llm_tools vs llm_features: p = 0.0312 (n = 20)
 - debate_notools vs llm_features: p = 0.1250 (n = 20)
+- debate_tools vs llm_features: p = 1.0000 (n = 4)
 
 ## Confusion matrices (rows = true, cols = predicted)
 
@@ -95,3 +96,11 @@ git SHA: 2ca63e2a0007c12486b8b678a51576604a209a17
 | BULLISH | 1 | 1 | 1 |
 | BEARISH | 5 | 2 | 6 |
 | HOLD | 0 | 0 | 4 |
+
+### debate_tools
+
+| true \ pred | BULLISH | BEARISH | HOLD |
+|---|---|---|---|
+| BULLISH | 0 | 1 | 0 |
+| BEARISH | 0 | 1 | 1 |
+| HOLD | 1 | 0 | 0 |

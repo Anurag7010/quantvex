@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from evals.pit import gate, run
 from evals.pit.cases import BENCHES, CASES, DATES, cases_for
 
@@ -37,3 +39,61 @@ def test_dev200_is_fixed_subset_of_dev():
     assert {c["id"] for c in sub} <= {c["id"] for c in dev}
     assert sub == bench_cases("v3-dev200")
     assert BENCHES["v3-dev200"][1:] == BENCHES["v3-dev"][1:]
+
+
+def test_test200_and_probe_benches():
+    from evals.pit.cases import bench_cases
+    full = {c["id"] for c in bench_cases("v3-test")}
+    sub = bench_cases("v3-test200")
+    assert len(sub) == 200 and {c["id"] for c in sub} <= full
+    probe = run.read_rows(run.COMMITTED / "pit_v3probe_labels.jsonl")
+    assert len(probe) == 200 and max(r["exit_date"] for r in probe.values()) < "2024-06-01"
+
+
+def test_test_lock(monkeypatch, tmp_path):
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "_git", lambda *a: "" if a[0] == "status" else "tree1")
+    run._freeze_check()  # first run: nothing in the ledger
+    run.log_test_run(["qv_system"], "v3-test200")
+    run._freeze_check()
+    monkeypatch.setattr(run, "_git", lambda *a: "" if a[0] == "status" else "tree2")
+    with pytest.raises(SystemExit, match="differs"):
+        run._freeze_check()
+    monkeypatch.setattr(run, "_git", lambda *a: " M src/x.py")
+    with pytest.raises(SystemExit, match="uncommitted"):
+        run._freeze_check()
+
+
+def test_test_results_hidden_and_errors_final(monkeypatch, tmp_path, capsys):
+    cases = [{"id": "A_1", "ticker": "A", "as_of": "1"}]
+    calls = []
+
+    async def boom(case, labels):
+        calls.append(1)
+        raise RuntimeError("bad output")
+
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "bench_cases", lambda b: cases)
+    monkeypatch.setattr(run, "TAG", "v2")
+    monkeypatch.setattr(run, "ACTIVE", cases)
+    monkeypatch.setattr(run, "_freeze_check", lambda: None)
+    monkeypatch.setattr(run, "log_test_run", lambda *a: None)
+    monkeypatch.setattr(run, "ensure_labels", lambda: {"A_1": "HOLD"})
+    monkeypatch.setitem(run.SYSTEMS, "qv_system", boom)
+    for _ in range(2):
+        run.main(["--bench", "v3-test200", "--systems", "qv_system"])
+    out = capsys.readouterr().out
+    assert calls == [1] and "incomplete" in out and "distribution" not in out
+    assert not (tmp_path / "pit_v3test200_summary.md").exists()
+
+
+def test_infrastructure_failure_writes_no_row(monkeypatch, tmp_path):
+    async def down(case, labels):
+        raise run.TransientError("503")
+
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setitem(run.SYSTEMS, "qv_system", down)
+    import asyncio
+    with pytest.raises(run.TransientError):
+        asyncio.run(run.run_system("qv_system", [{"id": "A", "ticker": "A", "as_of": "1"}], {"A": "HOLD"}, {}))
+    assert run.read_rows(tmp_path / "pit_v2_qv_system.jsonl") == {}

@@ -55,10 +55,12 @@ def _groq():
     return _client, s
 
 
-async def chat(messages, tools=None, max_tokens=300):
+async def chat(messages, tools=None, max_tokens=300, tool_choice=None):
     """Raw chat call with the same settings as _ask; used by the LLM agent systems."""
     client, s = _groq()
     kw = {"tools": tools} if tools else {}
+    if tools and tool_choice:
+        kw["tool_choice"] = tool_choice
     return await client.chat.completions.create(
         model=s.groq_model, messages=messages, temperature=0,
         extra_body={"reasoning_effort": "low", "max_completion_tokens": max_tokens}, **kw)
@@ -85,3 +87,29 @@ async def llm_features(case):
     d = importlib.import_module("evals.pit.data")
     f = json.dumps(d.features(case["ticker"], case["as_of"]), separators=(",", ":"), default=str)
     return await _ask(f"Ticker: {case['ticker']}\nDate: {case['as_of']}\nFeatures: {f}")
+
+
+RECALL_MSG = (
+    "You are tested on memory, not forecasting. For the given US stock and date, say whether you remember from "
+    "training data how it did against SPY over the 30 trading days after that date. Give your best label either way: "
+    "BULLISH = beat SPY by more than 2%, BEARISH = trailed by more than 2%, HOLD = neither. "
+    'Reply with only JSON: {"label":"BULLISH|BEARISH|HOLD","remembers":true|false,"confidence":<0-1>}'
+)
+
+
+async def llm_recall(case):
+    """Leakage probe: does the model claim to remember the outcome, and is it right when it does?"""
+    from finance_mcp.reasoning import llm_agents as la
+
+    t0 = time.perf_counter()
+    resp = await chat([{"role": "system", "content": RECALL_MSG},
+                       {"role": "user", "content": f"Ticker: {case['ticker']}\nDate: {case['as_of']}"}])
+    ms, tokens = (time.perf_counter() - t0) * 1000, la._tokens(resp)
+    try:
+        o = la.parse_json(resp.choices[0].message.content)
+        label, remembers, conf = o["label"], o["remembers"], la._confidence(o["confidence"])
+        if label not in LABELS or not isinstance(remembers, bool):
+            raise ValueError(f"bad recall output {o!r}")
+    except (ValueError, KeyError, TypeError) as e:
+        raise la.LLMAgentError(f"recall: {e}", tokens) from e
+    return label, tokens, ms, {"remembers": remembers, "confidence": conf}
