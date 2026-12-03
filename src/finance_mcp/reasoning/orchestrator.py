@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import date
 from typing import Any, Dict
 
 from finance_mcp.reasoning.bear_agent import run_bear_agent
 from finance_mcp.reasoning.bull_agent import run_bull_agent
 from finance_mcp.reasoning.judge_agent import run_judge_agent
+from finance_mcp.reasoning.llm_agents import Chat, run_debate
 from finance_mcp.reasoning.schemas import AgentInput, AgentOutput
 
 logger = logging.getLogger(__name__)
@@ -62,8 +64,32 @@ def _generate_rebuttal(bull_case: AgentOutput, bear_case: AgentOutput) -> str:
     )
 
 
-async def run_multi_agent_analysis(query: str, ticker: str | None = None) -> Dict[str, Any]:
-    """Run sequential adversarial debate (bull → bear attack → bull rebuttal → judge)."""
+_LLM_VERDICT = {"BULLISH": "BUY", "NEUTRAL": "HOLD", "BEARISH": "SELL"}
+
+
+def _conviction(confidence: float) -> str:
+    return "HIGH" if confidence >= 0.7 else "MODERATE" if confidence >= 0.5 else "LOW"
+
+
+async def _llm_overlay(chat: Chat, ticker: str, bull_case: AgentOutput, bear_case: AgentOutput) -> Dict[str, Any]:
+    """LLM debate over the live evidence the rule agents gathered; returns the response fields it replaces."""
+    evidence = "\nEvidence:\n- " + "\n- ".join(dict.fromkeys(s[:220] for s in bull_case.signals + bear_case.signals))
+    d = await run_debate(chat, ticker, date.today().isoformat(), evidence=evidence)
+    bull, bear, confidence = d["bull"], d["bear"], d["confidence"]
+    verdict, pct = _LLM_VERDICT[d["verdict"]], round(confidence * 100, 1)
+    common = {"verdict": verdict, "conviction": _conviction(confidence), "composite_confidence": pct,
+              "confidence_gap": round(abs(bull["confidence"] - bear["confidence"]) * 100, 1),
+              "summary": d["rationale"], "time_horizon": "30 trading days",
+              "key_drivers": {"bull_drivers": bull["signals"], "bear_drivers": bear["signals"]}}
+    return {**common, "final_verdict": verdict, "confidence": confidence, "bull_rebuttal": d["rebuttal"]["reasoning"],
+            "bull": bull, "bear": bear, "trace": d["trace"], "judge": common}
+
+
+async def run_multi_agent_analysis(query: str, ticker: str | None = None, chat: Chat | None = None) -> Dict[str, Any]:
+    """Run sequential adversarial debate (bull → bear attack → bull rebuttal → judge).
+
+    chat: optional LLM client. With it, LLM agents debate the same live evidence; on any failure the rule verdict stands.
+    """
     resolved_ticker = (ticker or "").strip().upper() or _extract_ticker(query)
     agent_input = AgentInput(query=query, ticker=resolved_ticker)
 
@@ -87,9 +113,11 @@ async def run_multi_agent_analysis(query: str, ticker: str | None = None) -> Dic
     # Step 4: Judge evaluates full transcript
     judge = run_judge_agent(bull_case, bear_case, bull_rebuttal=bull_rebuttal)
 
-    return {
+    result = {
         "query": query,
         "ticker": resolved_ticker,
+        "engine": "rules",
+        "trace": [],
         "bull_case": {
             "reasoning": bull_case.reasoning,
             "signals": bull_case.signals,
@@ -115,3 +143,18 @@ async def run_multi_agent_analysis(query: str, ticker: str | None = None) -> Dic
         "time_horizon": judge.time_horizon,
         "generated_at": judge.generated_at,
     }
+    if chat and resolved_ticker:
+        try:
+            llm = await _llm_overlay(chat, resolved_ticker, bull_case, bear_case)
+        except Exception as exc:  # LLM output, network or quota: the rule verdict is still valid
+            logger.warning("llm_debate_failed_using_rules", exc_info=exc)
+            result["engine"] = "rules_fallback"
+            return result
+        for side in ("bull", "bear"):
+            case = llm.pop(side)
+            result[f"{side}_case"].update(reasoning=case["reasoning"], confidence=case["confidence"])
+        result["judge_verdict"].update(
+            llm.pop("judge"), bull_confidence=round(result["bull_case"]["confidence"] * 100, 1),
+            bear_confidence=round(result["bear_case"]["confidence"] * 100, 1))
+        result.update(llm, engine="llm")
+    return result
