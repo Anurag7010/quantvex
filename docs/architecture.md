@@ -1,3 +1,5 @@
+> **Historical design document (v2.0).** This file was written before the benchmark work and contains outdated or unsupported claims (for example the model name, the Qdrant semantic cache, "deterministic" tool routing, concurrency, latency figures and accuracy tracking). For current facts see [README.md](../README.md) and [WRITEUP.md](WRITEUP.md).
+
 # PROJECT MASTER DOCUMENT
 
 ## QuantVex: AI-Powered Financial Intelligence Platform
@@ -34,7 +36,7 @@
 
 ### Abstract
 
-QuantVex is a full-stack financial intelligence system that grounds every AI-generated market analysis in live, verifiable tool-call data. The platform exposes a Model Context Protocol (MCP) server — built on FastAPI and backed by Groq Llama-3.3-70b — that integrates real-time market data connectors, a Memgraph supply chain knowledge graph, SEC EDGAR filing extraction, a live news ingestion pipeline, and an adversarial multi-agent investment reasoning engine. When a user poses a financial question, Groq Llama-3.3-70b deterministically routes the query through one or more of six specialised MCP tools before formulating a response, ensuring that claims about current prices, supply chain dependencies, SEC-disclosed supplier relationships, and market-moving news are derived from live data rather than from the model's training-time knowledge. The system further supports real-time Server-Sent Events (SSE) streaming of the adversarial debate transcript, and persists every investment verdict to a SQLite store for longitudinal accuracy tracking. The frontend is a React 19 / TypeScript application rendering structured analysis as visual cards. QuantVex addresses the reliability gap that exists when general-purpose LLMs are applied directly to finance: every factual claim is auditable, every data source is cited, and every verdict is accuracy-checked against future price movement.
+QuantVex is a full-stack prototype that exposes a Model Context Protocol (MCP) server, built on FastAPI and backed by a Groq-hosted LLM (default `openai/gpt-oss-120b`, set by `GROQ_MODEL`) with tool calling. It combines market data connectors, a Memgraph supply chain graph, SEC EDGAR filing extraction, a news ingestion pipeline and a sequential bull/bear/judge reasoning engine whose verdict is rule-based. The chat agent's system prompt tells the model to call the tools for prices, news and supply chain questions, but this is prompt guidance, not enforced routing, and if a tool fails the model may answer from training knowledge. The system also supports Server-Sent Events (SSE) streaming of the debate and stores verdicts in a SQLite store; the planned 5- and 30-day accuracy check is currently broken. The frontend is a React 19 / TypeScript application. Its verdicts showed no demonstrated predictive skill on a 240-case point-in-time benchmark (see the README); nothing here should be read as a claim that its analyses are accurate or fully auditable.
 
 ---
 
