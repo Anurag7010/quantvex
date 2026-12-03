@@ -144,13 +144,15 @@ def check_news_pipeline():
 
     s = get_settings()
 
+    news_key = s.newsdata_api_key or s.news_api_key
+
     def _news_key_configured():
-        assert s.news_api_key, "NEWS_API_KEY not configured in .env"
+        assert news_key, "NEWSDATA_API_KEY not configured"
 
     def _news_fetch():
-        if not s.news_api_key:
-            raise AssertionError("NEWS_API_KEY missing — skip news fetch")
-        client = NewsClient(api_key=s.news_api_key)
+        if not news_key:
+            raise AssertionError("NEWSDATA_API_KEY missing — skip news fetch")
+        client = NewsClient(api_key=news_key)
         articles = asyncio.get_event_loop().run_until_complete(
             client.fetch_market_news("semiconductor chip supply", limit=3)
         )
@@ -174,7 +176,7 @@ def check_news_pipeline():
         parser.parse_articles([dummy])
         # Parser may return 0 events for dummy data — just verify no crash
 
-    check("NEWS_API_KEY is set", _news_key_configured)
+    check("NEWSDATA_API_KEY is set", _news_key_configured)
     check("NewsClient.fetch_articles() runs without crash", _news_fetch)
     check("EventParser.parse_articles() runs without crash", _event_parser)
 
@@ -266,14 +268,14 @@ def check_gpt_agent():
     from mcp_server.config import get_settings
     s = get_settings()
 
-    def _openai_key():
-        assert s.openai_api_key, "OPENAI_API_KEY not configured in .env"
+    def _groq_key():
+        assert s.groq_api_key, "GROQ_API_KEY not configured"
 
     def _tools_registered():
-        if not s.openai_api_key:
-            raise AssertionError("OPENAI_API_KEY missing — skip tool check")
-        from mcp_server.chat_agent import GPTChatAgent
-        agent = GPTChatAgent()
+        if not s.groq_api_key:
+            raise AssertionError("GROQ_API_KEY missing — skip tool check")
+        from mcp_server.chat_agent import QuantVexChatAgent
+        agent = QuantVexChatAgent()
         names = {tool["function"]["name"] for tool in agent.tools}
         required = {
             "get_stock_quote",
@@ -284,12 +286,12 @@ def check_gpt_agent():
         missing = required - names
         assert not missing, f"Missing function declarations: {missing}"
 
-    check("OPENAI_API_KEY is set", _openai_key)
-    check("GPTChatAgent registers all 4 tools", _tools_registered)
+    check("GROQ_API_KEY is set", _groq_key)
+    check("QuantVexChatAgent registers all 4 tools", _tools_registered)
 
 
 # ===========================================================================
-# 6. HTTP endpoint health-check  (only when running inside Docker)
+# 6. HTTP endpoint health-check  (needs the server already running on :8000)
 # ===========================================================================
 def check_http_endpoint():
     _section("6. Server Health Endpoint")

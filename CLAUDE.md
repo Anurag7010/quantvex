@@ -47,8 +47,8 @@ npm run build    # production build
 ### Infrastructure
 
 ```bash
-# Start Redis, Qdrant, Neo4j (and the MCP server container)
-cd infra && docker-compose up -d
+# Start Redis only; the compose mcp-server service clashes with a local uvicorn on :8000 and cannot reach Memgraph
+(cd infra && docker-compose up -d redis)
 
 # Start Memgraph (required for supply chain graph)
 cd docker && docker-compose -f memgraph-docker-compose.yml up -d
@@ -90,7 +90,7 @@ React frontend  →  POST /chat or /invoke  →  FastAPI (mcp_server/server.py)
 | `src/finance_mcp/graph/client.py`  | `GraphClient` — parameterised Cypher over Bolt (Memgraph), injection-safe, connection-pooled                     |
 | `src/finance_mcp/edgar/`           | EDGAR HTTP client, Groq-hosted LLM supplier extractor, graph updater                                                      |
 | `src/finance_mcp/causal/`          | OLS causal beta calibration on DEPENDS_ON edges (yfinance + scipy)                                               |
-| `src/finance_mcp/verdict_history/` | SQLite verdict store + async 5d/30d accuracy tracking                                                            |
+| `src/finance_mcp/verdict_history/` | SQLite verdict store; the 5d/30d accuracy task is broken (stdlib logger called with kwargs in tracker.py raises TypeError at INFO)                                                            |
 | `src/finance_mcp/reasoning/`       | `bull_agent.py`, `bear_agent.py`, `judge_agent.py`, `orchestrator.py` — sequential debate, rule-based verdict; `llm_agents.py` — LLM debate (`QV_LLM_AGENTS`) |
 | `src/finance_mcp/news/`            | NewsData.io adapter + rule-based disruption event parser                                                         |
 | `src/finance_mcp/ingestion/`       | Writes Event vertices + `IMPACTS` edges into Memgraph                                                            |
@@ -123,7 +123,7 @@ Three vertex types (`Company`, `Commodity`, `Event`) and three edge types (`DEPE
 ## Key Invariants
 
 - All Memgraph queries must go through `GraphClient._run()` with parameter binding — never string-interpolate Cypher.
-- The `X-API-Key` header is required on every endpoint except `/health` and `/.well-known/mcp`.
+- `X-API-Key` is required on `/invoke`, `/chat`, `/subscribe`, `/unsubscribe`, `/metrics`, `/calibrate/edges`, `/admin/seed` and `/verdicts/*`; `/stream/analysis` takes it as an `api_key` query parameter. `/.well-known/mcp`, `/capabilities`, `/health`, `/subscriptions` and `/market/*` need no key.
 - Rate limit is 60 requests / 60-second window per API key (enforced in-memory in `server.py`).
 - `ALLOWED_ORIGINS` must be set explicitly in production — the server does not allow wildcards.
 - The `NEWSDATA_API_KEY` env var is the active news key; `NEWS_API_KEY` is a legacy alias also accepted.

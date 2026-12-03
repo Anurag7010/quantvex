@@ -126,7 +126,9 @@ LLM latency is Groq round-trip time.
 
 ## Forward test
 
-`.github/workflows/forward-test.yml` runs every weekday after the US close. It logs one `qv_system` verdict per ticker into
+`.github/workflows/forward-test.yml` is written to run every weekday after the US close, but scheduled workflows only run on
+the default branch. It is not merged there yet, GitHub does not list it, and it has never run, so there are no forward results.
+Once it runs, it logs one `qv_system` verdict per ticker into
 `evals/forward/verdicts.db` through the existing `verdict_history` store, and scores each directional verdict once 5 and 30
 trading days have closed. It uses the store's existing raw-return rule, which is not SPY-relative. It needs no API keys.
 The first 30-day scores land about six weeks after it starts running on the default branch.
