@@ -1,0 +1,44 @@
+# Forward test for Benchmark v2: logs one rule-system verdict per ticker per trading day
+# into evals/forward/verdicts.db and scores verdicts once 5 / 30 trading days have closed.
+# Uses no LLM and no API keys. Scheduled workflows only run on the default branch.
+
+name: Forward test
+
+on:
+  schedule:
+    - cron: "30 23 * * 1-5" # after the US close and yfinance's daily update
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forward-test
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - run: pip install -r requirements.txt
+
+      - name: Log today's verdicts and score matured ones
+        run: |
+          export QV_FORWARD_DAY=$(date -u +%F)
+          export QV_PIT_END=$(date -u -d tomorrow +%F)
+          python -m evals.forward.log_daily
+
+      - name: Commit verdict store
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f evals/forward/verdicts.db # *.db is gitignored repo-wide
+          git diff --cached --quiet || git commit -m "forward test: verdicts for $(date -u +%F)"
+          git push

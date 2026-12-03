@@ -45,7 +45,9 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o"
     groq_api_key: str = Field(default="", env="GROQ_API_KEY")
     groq_base_url: str = Field(default="https://api.groq.com/openai/v1", env="GROQ_BASE_URL")
-    groq_model: str = Field(default="llama-3.3-70b-versatile", env="GROQ_MODEL")
+    groq_model: str = Field(default="openai/gpt-oss-120b", env="GROQ_MODEL")
+    # LLM bull/bear/judge debate in multi_agent_analysis; off = rule-based verdict
+    qv_llm_agents: bool = Field(default=False, env="QV_LLM_AGENTS")
     usd_inr_rate: Optional[float] = Field(default=89.94, env="USD_INR_RATE")
     # pydantic-settings 2.x treats list[str] as complex and demands JSON from env.
     # Union[list[str], str] bypasses that path, letting the validator handle

@@ -546,12 +546,10 @@ def tmp_db_settings(tmp_path, monkeypatch):
     db_path = str(tmp_path / "test_verdicts.db")
     from finance_mcp.verdict_history.db import initialize_db
     initialize_db(db_path)
-    monkeypatch.setenv("VERDICT_DB_PATH", db_path)
-    # Clear lru_cache so settings pick up the new env var
-    from mcp_server.config import get_settings
-    get_settings.cache_clear()
-    yield db_path
-    get_settings.cache_clear()
+    # server.settings is bound at import, so an env var would not reach it
+    from mcp_server import server
+    monkeypatch.setattr(server.settings, "verdict_db_path", db_path)
+    return db_path
 
 
 @pytest.mark.asyncio
@@ -619,4 +617,4 @@ async def test_verdicts_history_ticker_filter(tmp_db_settings):
         )
     assert resp.status_code == 200
     verdicts = resp.json()["verdicts"]
-    assert all(v["ticker"] == "AAPL" for v in verdicts)
+    assert [v["ticker"] for v in verdicts] == ["AAPL"]

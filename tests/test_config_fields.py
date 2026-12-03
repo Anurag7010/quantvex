@@ -7,7 +7,7 @@ def test_groq_api_key_defaults_empty(monkeypatch):
 def test_groq_model_default():
     from mcp_server.config import Settings
     s = Settings()
-    assert s.groq_model == "llama-3.3-70b-versatile"
+    assert s.groq_model == "openai/gpt-oss-120b"
 
 def test_groq_api_key_reads_from_env():
     import os

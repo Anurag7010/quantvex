@@ -17,6 +17,7 @@ from mcp_server.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
+MAX_TOOL_ROUNDS = 3
 DOMAIN_REFUSAL = (
     "I'm QuantVex, a specialized financial intelligence assistant. I can only help "
     "with financial markets, investment analysis, and economic topics. What "
@@ -401,26 +402,24 @@ RULE 6 — COMBINING TOOLS:
             self.conversation_history.append({"role": "assistant", "content": DOMAIN_REFUSAL})
             return DOMAIN_REFUSAL
 
-        messages: list[dict[str, Any]] = [
-            {"role": "system", "content": self._system_prompt},
-            *self._history_window(),
-        ]
+        # Groq rejects a tool call when tools are withheld (gpt-oss often wants a second
+        # round), so keep offering tools and stop once the model answers in text.
+        for _ in range(MAX_TOOL_ROUNDS):
+            response = await self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "system", "content": self._system_prompt}, *self._history_window()],
+                tools=self._tools,
+                tool_choice="auto",
+                temperature=0.1,
+                max_tokens=4096,
+            )
+            message = response.choices[0].message
+            if not message.tool_calls:
+                text = message.content or ""
+                self.conversation_history.append({"role": "assistant", "content": text})
+                return text
 
-        response = await self.client.chat.completions.create(
-            model=self.model,
-            messages=messages,
-            tools=self._tools,
-            tool_choice="auto",
-            temperature=0.1,
-            max_tokens=4096,
-        )
-
-        message = response.choices[0].message
-
-        if message.tool_calls:
             self.conversation_history.append(message.model_dump(exclude_none=True))
-
-            tool_results: list[dict[str, Any]] = []
             for tool_call in message.tool_calls:
                 try:
                     parsed_args = json.loads(tool_call.function.arguments or "{}")
@@ -436,7 +435,7 @@ RULE 6 — COMBINING TOOLS:
                     args=parsed_args,
                 )
                 result = await self._execute_tool(tool_call.function.name, parsed_args)
-                tool_results.append(
+                self.conversation_history.append(
                     {
                         "role": "tool",
                         "tool_call_id": tool_call.id,
@@ -444,24 +443,7 @@ RULE 6 — COMBINING TOOLS:
                     }
                 )
 
-            self.conversation_history.extend(tool_results)
-
-            messages_with_results: list[dict[str, Any]] = [
-                {"role": "system", "content": self._system_prompt},
-                *self._history_window(),
-            ]
-
-            final_response = await self.client.chat.completions.create(
-                model=self.model,
-                messages=messages_with_results,
-                temperature=0.1,
-                max_tokens=4096,
-            )
-            final_text = final_response.choices[0].message.content or ""
-            self.conversation_history.append({"role": "assistant", "content": final_text})
-            return final_text
-
-        text = message.content or ""
+        text = "I gathered the data but could not finish the answer in time. Please ask again."
         self.conversation_history.append({"role": "assistant", "content": text})
         return text
 
