@@ -1,5 +1,16 @@
 # Handoff: Phase 2 + visibility (2026-12-03)
 
+## Update after the 2026-12-03 15:00 session (newer than the text below where they differ)
+
+- Quota run hit the daily limit (exit 0). Committed a28d90fd: llm_tools 100/100 (42.0%; majority on the same 100 cases is 53.0%, so not
+  skill), debate_notools 10/100, debate_tools 5/100. **Resume with the same command under "Next action" tomorrow.**
+- README now leads with the v2 null result; unsupported claims, demo GIF, CI badge removed; setup steps corrected (e1f8a925, fdf72826).
+- Results page shows majority on the same cases and marks p-values exploratory and uncorrected (25a351bc, 0b37c0e9).
+- Known bug, not fixed because src/ is frozen: `verdict_history/tracker.py` logging raises TypeError, so 5/30-day checks never schedule.
+- Live demo: frontend and API return 200 (cold start ~27 s); `/health` reports degraded (Redis down).
+- docs/architecture.md body is outdated; a banner says so (a0554484). "16 of 20" has only note-level evidence (WRITEUP says so).
+- Not checked: scripts/verify_system.py after its edit, README docker route end to end, why main CI failed in June, npm install.
+
 Branch `sprint/phase2` (off `sprint/main`), **not pushed**. Replaces `docs/handoffs/2026-12-01-phase2-llm-agents.md`.
 Roadmap: `ROADMAP.md`. Run commands: `evals/README.md`. Method: `docs/WRITEUP.md`. Results page: `docs/index.html`.
 
