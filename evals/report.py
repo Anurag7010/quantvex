@@ -82,7 +82,7 @@ def ablation(tag, total):
 
 
 def mcnemar(tag):
-    out = []
+    out, maj = [], rows(tag, "majority")
     for a, b in run.PAIRS:
         ra, rb = rows(tag, a), rows(tag, b)
         ids = sorted(ra.keys() & rb.keys())
@@ -90,8 +90,8 @@ def mcnemar(tag):
             ca, cb = [right(ra[i]) for i in ids], [right(rb[i]) for i in ids]
             out.append([f"{NAMES[a]} vs {NAMES[b]}", "primary" if (a, b) == run.PRIMARY else "exploratory",
                         f"{pct(sum(ca) / len(ids))} vs {pct(sum(cb) / len(ids))}", str(len(ids)),
-                        f"{stats.mcnemar_p(ca, cb):.3f}"])
-    return table(["Paired comparison", "Status", "Accuracy", "n", "McNemar p"], out) if out else "<p>Pending.</p>"
+                        pct(sum(right(maj[i]) for i in ids) / len(ids)), f"{stats.mcnemar_p(ca, cb):.3f}"])
+    return table(["Paired comparison", "Status", "Accuracy", "n", "Majority, same cases", "McNemar p"], out) if out else "<p>Pending.</p>"
 
 
 def probe():
