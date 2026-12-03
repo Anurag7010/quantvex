@@ -148,9 +148,9 @@ def build():
 <body><main><h1>Does multi-agent debate beat one LLM call?</h1>
 <p>QuantVex tests LLM agents on point-in-time stock calls: will a stock beat or trail SPY by more than 2% over 30 trading
 days? Agents only see data from before each date. Built from the raw result files in
-<a href="https://github.com/Anurag7010/finance-mcp/tree/main/evals/results">evals/results</a>.</p>
+<a href="https://github.com/Anurag7010/quantvex/tree/main/evals/results">evals/results</a>.</p>
 <h2>Development set ({n_dev} cases)</h2><p class="dim">Used to check that systems run. Not evidence of skill.</p>
-{ablation("v3dev200", n_dev)}<h2>Paired tests, development set</h2>{mcnemar("v3dev200")}
+{ablation("v3dev200", n_dev)}<h2>Paired tests, development set</h2><p class="dim">All exploratory and uncorrected for multiple comparisons; read a p-value as a hint, not a finding.</p>{mcnemar("v3dev200")}
 <h2>Locked test ({n_test} cases)</h2>{test_section()}<h2>Test ledger</h2>{ledger()}
 <h2>Leakage probe</h2><p>Does the model remember outcomes from before its June 2024 training cutoff? The two periods also
 differ in market conditions, so a gap is a hint, not proof.</p>{probe()}
