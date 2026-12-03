@@ -347,6 +347,8 @@ def main(argv=None):
         asyncio.run(go())
     except (DailyLimit, TransientError) as e:
         print(f"stopped early ({type(e).__name__}); rerun the same command to resume")
+    if RESULTS == COMMITTED:  # not for the gate's or a test's temp folder
+        importlib.import_module("evals.report").main()
     if not results_visible():
         print("test run incomplete: no summary until every system has every case")
         return

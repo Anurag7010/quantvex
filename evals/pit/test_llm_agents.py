@@ -80,6 +80,19 @@ def test_tool_protocol_forced_call_then_fresh_prompt_with_spy_added():
     assert "SPY={" in chat.seen[1][0][1]["content"] and "SPY={" in chat.seen[4][0][1]["content"]
 
 
+def test_trace_uses_client_latency_not_pacing_wait():
+    r = resp("x")
+    r.latency_ms = 12.4
+
+    async def paced(*a, **k):
+        await asyncio.sleep(0.05)
+        return r
+
+    trace = []
+    go(la.ask(paced, "judge", "s", "u", trace=trace))
+    assert trace[0]["latency_ms"] == 12
+
+
 def test_other_tickers_are_refused():
     asked = []
     chat = FakeChat({"judge": [resp(None, 5, [call("MSFT")])]})
@@ -122,7 +135,9 @@ def test_run_systems_with_fake_chat(monkeypatch):
     assert r["pred"] == "BEARISH" and r["tokens"] == 70 and r["tool_calls"] == 1
 
     async def recall(messages, **k):
-        return resp('{"label":"HOLD","remembers":false,"confidence":0.2}', 40)
+        r = resp('{"label":"HOLD","remembers":false,"confidence":0.2}', 40)
+        r.latency_ms = 5.0
+        return r
 
     monkeypatch.setattr(run.baselines, "chat", recall)
     r = go(run.SYSTEMS["llm_recall"](case, {}))

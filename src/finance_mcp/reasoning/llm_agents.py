@@ -101,7 +101,9 @@ async def ask(chat: Chat, role: str, system: str, user: str, *, trace: list, max
 
 
 def _step(role: str, resp: Any, t0: float, **extra: Any) -> dict:
-    return {"role": role, "tokens": _tokens(resp), "latency_ms": round((time.perf_counter() - t0) * 1000), **extra}
+    ms = getattr(resp, "latency_ms", None)  # set by clients that pace calls; else wall time
+    return {"role": role, "tokens": _tokens(resp),
+            "latency_ms": round((time.perf_counter() - t0) * 1000 if ms is None else ms), **extra}
 
 
 def spent(trace: list) -> int:

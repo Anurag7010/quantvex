@@ -62,7 +62,7 @@ function Hero({ onNavigateAnalysis, onNavigateDashboard }: HeroProps) {
   const [tickerQuotes, setTickerQuotes] = useState<TickerQuote[]>([]);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const titles = useMemo(
-    () => ["precision", "performance", "accuracy", "intelligence"],
+    () => ["precision", "performance", "intelligence"],
     [],
   );
 

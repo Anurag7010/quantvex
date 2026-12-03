@@ -61,9 +61,12 @@ async def chat(messages, tools=None, max_tokens=300, tool_choice=None):
     kw = {"tools": tools} if tools else {}
     if tools and tool_choice:
         kw["tool_choice"] = tool_choice
-    return await client.chat.completions.create(
+    t0 = time.perf_counter()
+    resp = await client.chat.completions.create(
         model=s.groq_model, messages=messages, temperature=0,
         extra_body={"reasoning_effort": "low", "max_completion_tokens": max_tokens}, **kw)
+    resp.latency_ms = (time.perf_counter() - t0) * 1000  # excludes the runner's rate-limit waits
+    return resp
 
 
 async def _ask(user_msg):
@@ -101,10 +104,9 @@ async def llm_recall(case):
     """Leakage probe: does the model claim to remember the outcome, and is it right when it does?"""
     from finance_mcp.reasoning import llm_agents as la
 
-    t0 = time.perf_counter()
     resp = await chat([{"role": "system", "content": RECALL_MSG},
                        {"role": "user", "content": f"Ticker: {case['ticker']}\nDate: {case['as_of']}"}])
-    ms, tokens = (time.perf_counter() - t0) * 1000, la._tokens(resp)
+    ms, tokens = resp.latency_ms, la._tokens(resp)
     try:
         o = la.parse_json(resp.choices[0].message.content)
         label, remembers, conf = o["label"], o["remembers"], la._confidence(o["confidence"])

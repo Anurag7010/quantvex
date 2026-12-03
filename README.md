@@ -14,7 +14,6 @@
 [![Groq](https://img.shields.io/badge/Groq-gpt--oss--120b-F55036?style=flat-square&logo=groq&logoColor=white)](https://groq.com)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 [![CI](https://github.com/Anurag7010/finance-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Anurag7010/finance-mcp/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-62%25-yellowgreen?style=flat-square)](https://github.com/Anurag7010/finance-mcp/actions/workflows/ci.yml)
 
 </div>
 
@@ -34,7 +33,7 @@
 
 QuantVex is a full-stack financial intelligence platform that combines real-time market data, graph-based supply chain causality, live news ingestion, and adversarial multi-agent reasoning to deliver structured, auditable market impact analysis.
 
-Unlike generic AI assistants, every QuantVex response is grounded in real tool calls — live quotes from market APIs, graph traversals over a supply chain knowledge graph, and freshly fetched news — never unverified LLM speculation.
+Answers use tool calls where they succeed: live quotes from market APIs, graph traversals over a supply chain knowledge graph, and freshly fetched news. If a tool is unavailable, the chat model may answer from its training knowledge.
 
 ```
 User query → Groq gpt-oss-120b selects tool → tool executes against live data/graph/news
@@ -602,21 +601,13 @@ Cache hits serve from Redis in ~9ms. Cache misses hit Finnhub live (300–600ms 
 
 ## Evaluation
 
-Multi-agent pipeline evaluated on a 25-query directional-accuracy benchmark (run `python evals/run_evals.py --baseline` to reproduce):
+The question under test is whether multi-agent debate beats a single LLM call on point-in-time stock calls, and at what token cost.
 
-> **Superseded — see Benchmark v2 ([evals/RESULTS_v2.md](evals/RESULTS_v2.md)).** Why: the query wording leaked labels, errors were scored as correct, and the labels were opinions rather than outcomes. The v1 numbers below are kept as history only.
+- **Benchmark v3 (in progress):** pre-registered, with a locked 200-case test. Results page: [`docs/index.html`](docs/index.html). Method: [`docs/WRITEUP.md`](docs/WRITEUP.md).
+- **Benchmark v2:** null result, [`evals/RESULTS_v2.md`](evals/RESULTS_v2.md).
+- **v1:** withdrawn; the reasons are in [`evals/README.md`](evals/README.md).
 
-> Multi-agent pipeline (v1): **76% directional accuracy** vs **68% single-LLM baseline** (no tool use) — **+8 pp improvement** from real-time tool grounding and calibrated adversarial debate.
-
-The benchmark covers 11 clearly bullish tickers (NVDA, MSFT, AAPL...), 8 bearish scenarios (INTC, PARA, PFE...), and 6 contested HOLD cases. The v1 write-up's per-category hit counts did not match the case labels and are not reproduced. See [`evals/README.md`](evals/README.md) for full methodology.
-
----
-
-## Codebase
-
-> 77 Python files · 13,302 lines of code · 298 passing offline tests · 62% test coverage
-
-Generated with: `find . -name "*.py" | xargs wc -l`, `pytest --cov-report=term`.
+`QV_LLM_AGENTS=true` turns on an experimental LLM debate in `multi_agent_analysis`. It is off by default, falls back to the rule-based verdict on any failure, and is not what the benchmark measures.
 
 ---
 
