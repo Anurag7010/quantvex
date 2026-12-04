@@ -11,6 +11,7 @@ Tests cover:
 """
 from __future__ import annotations
 
+import logging
 import sqlite3
 import uuid
 from typing import Any
@@ -450,6 +451,30 @@ class TestVerdictTracker:
                 db_path=db_path,
             )
         mock_ct.assert_called_once()
+
+    @pytest.mark.asyncio
+    async def test_verdict_checks_schedule_and_run_with_info_logging(self, tmp_path, caplog):
+        # regression: kwargs passed to the stdlib logger raised TypeError once INFO was enabled
+        from finance_mcp.verdict_history import tracker
+        from finance_mcp.verdict_history.db import get_connection, initialize_db
+        db_path = str(tmp_path / "test.db")
+        initialize_db(db_path)
+        caplog.set_level(logging.INFO, logger=tracker.__name__)
+        with patch.object(tracker.asyncio, "create_task") as mock_ct:
+            verdict_id = await tracker.record_verdict(
+                {"ticker": "AMD", "query": "q", "verdict": "BUY", "confidence": 0.7,
+                 "price_at_verdict": 100.0},
+                db_path=db_path,
+            )
+        mock_ct.assert_called_once()
+        with patch.object(tracker.asyncio, "sleep"), \
+                patch.object(tracker, "_fetch_current_price", return_value=110.0):
+            await mock_ct.call_args.args[0]  # run the scheduled 5d and 30d checks
+        conn = get_connection(db_path)
+        row = conn.execute("SELECT * FROM verdicts WHERE id = ?", (verdict_id,)).fetchone()
+        conn.close()
+        assert (row["correct_5d"], row["correct_30d"]) == (1, 1)
+        assert "verdict_30d_check" in caplog.text
 
     def test_is_correct_bullish_up(self):
         from finance_mcp.verdict_history.tracker import _is_correct

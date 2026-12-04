@@ -1,8 +1,15 @@
+import asyncio
 import json
+import os
+import subprocess
+import sys
 
+import httpx
+import openai
 import pytest
 
-from evals.pit import gate, run
+from evals import report
+from evals.pit import data, gate, run
 from evals.pit.cases import BENCHES, CASES, DATES, cases_for
 
 
@@ -77,6 +84,7 @@ def test_test_results_hidden_and_errors_final(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(run, "TAG", "v2")
     monkeypatch.setattr(run, "ACTIVE", cases)
     monkeypatch.setattr(run, "_freeze_check", lambda: None)
+    monkeypatch.setattr(run, "preload", lambda: None)
     monkeypatch.setattr(run, "log_test_run", lambda *a: None)
     monkeypatch.setattr(run, "ensure_labels", lambda: {"A_1": "HOLD"})
     monkeypatch.setitem(run.SYSTEMS, "qv_system", boom)
@@ -93,7 +101,122 @@ def test_infrastructure_failure_writes_no_row(monkeypatch, tmp_path):
 
     monkeypatch.setattr(run, "RESULTS", tmp_path)
     monkeypatch.setitem(run.SYSTEMS, "qv_system", down)
-    import asyncio
     with pytest.raises(run.TransientError):
         asyncio.run(run.run_system("qv_system", [{"id": "A", "ticker": "A", "as_of": "1"}], {"A": "HOLD"}, {}))
     assert run.read_rows(tmp_path / "pit_v2_qv_system.jsonl") == {}
+
+
+@pytest.mark.parametrize("env,expected", [
+    ({}, "25 7000"),
+    ({"QV_EVAL_RPM": "900", "QV_EVAL_TPM": "240000"}, "900 240000"),
+    ({"QV_EVAL_TPM": "100"}, None),  # below one call's estimate: the pacer would hang
+])
+def test_pacing_limits_come_from_the_environment(env, expected):
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("QV_EVAL_")}
+    p = subprocess.run([sys.executable, "-c", "from evals.pit import run; print(run.RPM, run.TPM)"],
+                       cwd=run.ROOT, env={**clean, **env}, capture_output=True, text=True)
+    assert (p.stdout.strip() == expected) if expected else (p.returncode != 0 and "QV_EVAL_TPM" in p.stderr)
+
+
+def _no_download(ticker):
+    raise ConnectionError("offline")
+
+
+def _test_bench(monkeypatch, tmp_path, cached):
+    """main() on v3-test200 with two cases and price files only for `cached`, keyed by the bench END."""
+    cases = [{"id": f"{t}_1", "ticker": t, "as_of": "2025-07-01"} for t in ("AAA", "BBB")]
+    cache, results = tmp_path / "cache", tmp_path / "results"
+    cache.mkdir()
+    results.mkdir()
+    for t in cached:
+        (cache / f"{t}_{BENCHES['v3-test200'][2]}.csv").write_text("Date,Close\n2025-06-30,1.0\n")
+    monkeypatch.setattr(data, "CACHE_DIR", cache)
+    monkeypatch.setattr(data, "END", data.END)  # main() overwrites it
+    monkeypatch.setattr(data.yf, "Ticker", _no_download)
+    monkeypatch.setattr(run, "RESULTS", results)
+    monkeypatch.setattr(run, "TAG", "v2")
+    monkeypatch.setattr(run, "ACTIVE", cases)
+    monkeypatch.setattr(run, "bench_cases", lambda b: cases)
+    monkeypatch.setattr(run, "_freeze_check", lambda: None)
+    monkeypatch.setattr(run, "ensure_labels", lambda: {c["id"]: "HOLD" for c in cases})
+    return results
+
+
+def test_test_bench_loads_all_prices_before_any_row(monkeypatch, tmp_path):
+    results = _test_bench(monkeypatch, tmp_path, cached=["AAA", "SPY"])
+    with pytest.raises(SystemExit, match="BBB") as e:
+        run.main(["--bench", "v3-test200", "--systems", "majority"])
+    assert e.value.code  # non-zero exit
+    assert list(results.iterdir()) == []  # no result row and no ledger entry
+
+
+def test_test_bench_reuses_cache_keyed_by_bench_end(monkeypatch, tmp_path):
+    results = _test_bench(monkeypatch, tmp_path, cached=["AAA", "BBB", "SPY"])
+    run.main(["--bench", "v3-test200", "--systems", "majority"])  # any download would raise
+    assert len(run.read_rows(results / "pit_v3test200_majority.jsonl")) == 2
+
+
+def _status_error(code):
+    response = httpx.Response(code, request=httpx.Request("POST", "http://x"))
+    cls = {400: openai.BadRequestError, 409: openai.ConflictError}.get(code, openai.APIStatusError)
+    return cls("x", response=response, body=None)
+
+
+@pytest.mark.parametrize("code", [408, 409, 498])
+def test_transient_statuses_are_retried_without_a_row(monkeypatch, code):
+    async def no_wait(_):
+        pass
+
+    monkeypatch.setattr(run.asyncio, "sleep", no_wait)
+    calls = []
+
+    async def flaky():
+        calls.append(1)
+        if len(calls) == 1:
+            raise _status_error(code)
+        return "ok"
+
+    async def always():
+        raise _status_error(code)
+
+    assert asyncio.run(run.with_retry(flaky)) == "ok"
+    with pytest.raises(run.TransientError):
+        asyncio.run(run.with_retry(always))
+
+
+def test_bad_request_is_not_retried():
+    calls = []
+
+    async def bad():
+        calls.append(1)
+        raise _status_error(400)
+
+    with pytest.raises(openai.BadRequestError):
+        asyncio.run(run.with_retry(bad))
+    assert calls == [1]
+
+
+@pytest.mark.parametrize("tail,kept", [('{"id": "B", "sta', ["A", "C"]),  # unfinished: B is dropped
+                                       ('{"id": "B", "status": "ok"}', ["A", "B", "C"])])  # only the newline is missing
+def test_truncated_last_line(monkeypatch, tmp_path, tail, kept):
+    path = tmp_path / "pit_v2_majority.jsonl"
+    path.write_text('{"id": "A", "status": "ok"}\n' + tail)
+    assert list(run.read_rows(path)) == kept[:-1]
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "TAG", "v2")
+    cases = [{"id": i, "ticker": i, "as_of": "1"} for i in ("A", "C")]
+    asyncio.run(run.run_system("majority", cases, {"A": "HOLD", "C": "HOLD"}, {}))
+    assert list(run.read_rows(path)) == kept
+    assert [json.loads(x)["id"] for x in path.read_text().splitlines()] == kept
+
+
+def test_truncated_ledger_line(monkeypatch, tmp_path):
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "_git", lambda *a: "" if a[0] == "status" else "tree1")
+    run.log_test_run(["qv_system"], "v3-test200")
+    ledger = tmp_path / "v3_test_ledger.jsonl"
+    ledger.write_text(ledger.read_text() + '{"sha": "ab')
+    run._freeze_check()
+    assert "qv_system" in report.ledger()
+    run.log_test_run(["majority"], "v3-test200")
+    assert [r["systems"] for r in map(json.loads, ledger.read_text().splitlines())] == [["qv_system"], ["majority"]]

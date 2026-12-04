@@ -101,6 +101,17 @@ def test_other_tickers_are_refused():
     assert asked == ["AAPL", "SPY"] and "MSFT" not in facts
 
 
+def test_data_failure_in_a_requested_tool_call_raises():
+    def feats(t):
+        if t == "AAPL":  # the ticker the model asked for, not the auto-added one
+            raise ConnectionError("no price data")
+        return {"a": 1}
+
+    chat = FakeChat({"judge": [resp(None, 5, [call("AAPL")])]})
+    with pytest.raises(ConnectionError):
+        go(la.lookup(chat, "x", "s", "u", ticker="AAPL", trace=[], features_fn=feats))
+
+
 @pytest.mark.parametrize("judge", [JUDGE % "BUY", "I think it goes up", '{"verdict":"BULLISH","confidence":3}'])
 def test_invalid_judge_output_is_error_not_neutral(judge):
     chat = sides()

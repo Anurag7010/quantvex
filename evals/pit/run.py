@@ -3,6 +3,7 @@ import argparse
 import asyncio
 import importlib
 import json
+import os
 import subprocess
 import time
 from collections import Counter
@@ -12,14 +13,16 @@ from pathlib import Path
 import openai
 
 from evals.pit import baselines, stats
-from evals.pit.cases import BENCHES, CASES, bench_cases
+from evals.pit.cases import BENCHES, BENCHMARK, CASES, bench_cases
 from evals.pit.labels import label_case
 from finance_mcp.reasoning import llm_agents
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = COMMITTED = ROOT / "evals" / "results"
 LLM = ["llm_notools", "llm_features", "llm_tools", "debate_notools", "debate_tools", "llm_recall"]
-RPM, TPM, DAILY_BUDGET = 25, 7000, 200_000
+# pacing limits come from the shell environment; the defaults fit Groq's free tier
+RPM, TPM = int(os.getenv("QV_EVAL_RPM", "25")), int(os.getenv("QV_EVAL_TPM", "7000"))
+DAILY_BUDGET = 200_000
 TAG, ACTIVE = "v2", CASES  # set by main() from --bench
 
 
@@ -105,12 +108,40 @@ SYSTEMS = {"qv_system": _qv, "majority": _maj, "always_bullish": _bull, "momentu
            "llm_recall": _llm(baselines.llm_recall)}
 
 
-def read_rows(path):
-    """id -> last row for that id."""
+def read_jsonl(path):
+    """Parsed lines. An unfinished last line (killed mid-write) is ignored, so that case runs again."""
     path = Path(path)
     if not path.exists():
-        return {}
-    return {r["id"]: r for r in map(json.loads, path.read_text().splitlines()) if r}
+        return []
+    *lines, tail = path.read_text().split("\n")
+    rows = [json.loads(x) for x in lines if x]
+    try:
+        return rows + ([json.loads(tail)] if tail else [])
+    except ValueError:
+        return rows
+
+
+def end_last_line(path):
+    """Call before appending: drop an unfinished last line, or terminate a complete one."""
+    if not path.exists():
+        return
+    data = path.read_bytes()
+    cut = data.rfind(b"\n") + 1
+    if cut == len(data):
+        return
+    with path.open("r+b") as f:
+        try:
+            json.loads(data[cut:])
+        except ValueError:
+            f.truncate(cut)
+        else:
+            f.seek(0, 2)
+            f.write(b"\n")
+
+
+def read_rows(path):
+    """id -> last row for that id."""
+    return {r["id"]: r for r in read_jsonl(path)}
 
 
 def ensure_labels():
@@ -147,11 +178,16 @@ def _is_daily(exc):
     return "per day" in m.lower() or "(TPD)" in m or "(RPD)" in m
 
 
+RETRY_STATUS = {408, 409, 429, 498}  # timeout, conflict, rate limit, Groq flex capacity; and any 5xx
+
+
 async def with_retry(call):
     for attempt in range(6):
         try:
             return await call()
-        except (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError) as e:
+        except (openai.APIConnectionError, openai.APIStatusError) as e:
+            if isinstance(e, openai.APIStatusError) and e.status_code not in RETRY_STATUS and e.status_code < 500:
+                raise
             if isinstance(e, openai.RateLimitError) and _is_daily(e):
                 raise DailyLimit(str(e))
             if attempt == 5:
@@ -164,6 +200,8 @@ async def with_retry(call):
 
 
 PACER, CALL_EST = Pacer(), 600
+if RPM < 1 or TPM < CALL_EST:  # otherwise Pacer.acquire waits forever
+    raise SystemExit(f"QV_EVAL_RPM must be >= 1 and QV_EVAL_TPM >= {CALL_EST}")
 
 
 def is_test():
@@ -172,6 +210,7 @@ def is_test():
 
 async def run_system(name, cases, labels, state):
     path = RESULTS / f"pit_{TAG}_{name}.jsonl"
+    end_last_line(path)
     rows = read_rows(path)
     # on test a failed case is final: retrying could pick a luckier answer
     done = {i for i, r in rows.items() if r["status"] == "ok" or is_test()}
@@ -234,14 +273,29 @@ def _freeze_check():
         raise SystemExit(f"v3-test needs a clean, committed system; uncommitted changes:\n{dirty}")
     ledger = RESULTS / "v3_test_ledger.jsonl"
     if ledger.exists():
-        rows = [json.loads(x) for x in ledger.read_text().splitlines()]
+        rows = read_jsonl(ledger)
         first = next((r for r in rows if r.get("bench", "v3-test").startswith("v3-test")), None)
         if first and first.get("fingerprint") != fingerprint():
             raise SystemExit("v3-test: system differs from the first test run in the ledger; refusing to resume")
 
 
+def preload():
+    """Load every price series before any system runs: on test a fetch failure would become a final error row."""
+    data = importlib.import_module("evals.pit.data")
+    failed = []
+    for t in sorted({c["ticker"] for c in ACTIVE} | {BENCHMARK}):
+        try:
+            data.history(t, ACTIVE[0]["as_of"])  # fills the cache file keyed by data.END
+        except Exception as e:
+            failed.append(f"{t}: {e!r}")
+    if failed:
+        raise SystemExit("price data did not load; nothing was run or written:\n" + "\n".join(failed))
+
+
 def log_test_run(names, bench="v3-test"):
-    with (RESULTS / "v3_test_ledger.jsonl").open("a") as f:
+    ledger = RESULTS / "v3_test_ledger.jsonl"
+    end_last_line(ledger)
+    with ledger.open("a") as f:
         f.write(json.dumps({"sha": git_sha(), "bench": bench, "systems": names, "fingerprint": fingerprint(),
                             "utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}) + "\n")
 
@@ -333,6 +387,7 @@ def main(argv=None):
     RESULTS.mkdir(parents=True, exist_ok=True)
     if is_test():
         _freeze_check()
+        preload()
         log_test_run(names, a.bench)
     labels = ensure_labels()
     if not is_test():

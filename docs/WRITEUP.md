@@ -40,9 +40,9 @@ Controls:
 
 ## Two failures worth knowing
 
-- **Tool calls.** `debate_tools` failed on 16 of 20 pilot cases (recorded in the 2026-12-01 handoff note; the raw rows
-  of that run are not in git). The model kept asking for SPY after the tool was withdrawn, and the
-  API rejected the reply. Results now go into a fresh prompt instead of replayed tool messages.
+- **Tool calls.** `debate_tools` failed often in an early pilot (the raw rows of that run are not in git, so no count is
+  given). The model kept asking for SPY after the tool was withdrawn, and the API rejected the reply. Results now go into a
+  fresh prompt instead of replayed tool messages.
 - **Invented evidence.** With live data services down, the rules said INSUFFICIENT DATA, but the LLM debate made up buybacks
   and institutional buying and said BUY. The app no longer lets the LLM override a no-data verdict.
 

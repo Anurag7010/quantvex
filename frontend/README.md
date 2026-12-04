@@ -5,7 +5,7 @@ React 19 / TypeScript SPA — the user interface for the QuantVex AI-powered fin
 ## Getting Started
 
 ```bash
-npm install
+npm ci
 npm start        # dev server at http://localhost:3000
 ```
 

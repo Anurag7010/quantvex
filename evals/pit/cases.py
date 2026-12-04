@@ -16,7 +16,7 @@ DATES = ["2025-01-02", "2025-02-03", "2025-03-03", "2025-04-01", "2025-05-01", "
 BENCHMARK = "SPY"
 QUERY_TEMPLATE = "Analyze {ticker} as of {date}."
 
-# Benchmark v3: first SPY trading day of each month. DEV includes v2's 6 dates; TEST is locked (see ROADMAP.md).
+# Benchmark v3: first SPY trading day of each month. DEV includes v2's 6 dates; TEST is locked (see evals/README.md).
 V3_DEV = ["2024-07-01", "2024-08-01", "2024-09-03", "2024-10-01", "2024-11-01", "2024-12-02", *DATES]
 V3_TEST = ["2025-07-01", "2025-08-01", "2025-09-02", "2025-10-01", "2025-11-03", "2025-12-01", "2026-01-02",
            "2026-02-02", "2026-03-02", "2026-04-01", "2026-05-01", "2026-06-01", "2026-07-01", "2026-08-03",
