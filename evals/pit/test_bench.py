@@ -220,3 +220,81 @@ def test_truncated_ledger_line(monkeypatch, tmp_path):
     assert "qv_system" in report.ledger()
     run.log_test_run(["majority"], "v3-test200")
     assert [r["systems"] for r in map(json.loads, ledger.read_text().splitlines())] == [["qv_system"], ["majority"]]
+
+
+def _streak_run(monkeypatch, tmp_path, system):
+    cases = [{"id": f"C{i}", "ticker": "A", "as_of": "1"} for i in range(1, 13)]
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "TAG", "v2")
+    monkeypatch.setattr(run, "ACTIVE", cases)
+    monkeypatch.setattr(run, "bench_cases", lambda b: cases)
+    monkeypatch.setattr(run, "_freeze_check", lambda: None)
+    monkeypatch.setattr(run, "preload", lambda: None)
+    monkeypatch.setattr(run, "log_test_run", lambda *a: None)
+    monkeypatch.setattr(run, "ensure_labels", lambda: {c["id"]: "HOLD" for c in cases})
+    monkeypatch.setitem(run.SYSTEMS, "qv_system", system)
+    run.main(["--bench", "v3-test200", "--systems", "qv_system"])
+
+
+def test_consecutive_errors_stop_the_run_and_leave_later_cases_unwritten(monkeypatch, tmp_path, capsys):
+    path = tmp_path / "pit_v3test200_qv_system.jsonl"
+    calls = []
+
+    async def account_error(case, labels):
+        calls.append(case["id"])
+        raise _status_error(400)
+
+    with pytest.raises(SystemExit) as stop:
+        _streak_run(monkeypatch, tmp_path, account_error)
+    assert isinstance(stop.value.code, str) and "in a row" in stop.value.code  # a message means exit status 1
+    assert "stopped early" not in stop.value.code + capsys.readouterr().out  # that phrase means "just retry"
+    assert len(calls) == run.MAX_ERROR_STREAK and list(run.read_rows(path)) == ["C1", "C2", "C3", "C4"]
+    first = path.read_text()
+
+    async def fine(case, labels):
+        return {"pred": "HOLD", "latency_ms": 0.0}
+
+    _streak_run(monkeypatch, tmp_path, fine)
+    rows = run.read_rows(path)
+    assert len(rows) == 12 and path.read_text().startswith(first)  # C5 on are drawn; old error rows stay
+    assert [r["status"] for r in rows.values()] == ["error"] * 4 + ["ok"] * 8
+
+
+def test_separated_errors_do_not_stop_the_run(monkeypatch, tmp_path):
+    async def mostly_failing(case, labels):  # four errors, one ok, repeated
+        if int(case["id"][1:]) % run.MAX_ERROR_STREAK:
+            raise _status_error(400)
+        return {"pred": "HOLD", "latency_ms": 0.0}
+
+    _streak_run(monkeypatch, tmp_path, mostly_failing)
+    assert len(run.read_rows(tmp_path / "pit_v3test200_qv_system.jsonl")) == 12
+
+
+def test_scattered_errors_do_not_stop_a_resumed_dev_run(monkeypatch, tmp_path):
+    cases = [{"id": f"C{i}", "ticker": "A", "as_of": "1"} for i in range(1, 21)]
+    labels = {c["id"]: "HOLD" for c in cases}
+    bad, quota_at = {"C1", "C3", "C5", "C7", "C9"}, {"C11"}
+
+    async def system(case, labels):
+        if case["id"] in bad:
+            raise RuntimeError("bad output")
+        if case["id"] in quota_at:
+            raise run.DailyLimit("tokens per day")
+        return {"pred": "HOLD", "latency_ms": 0.0}
+
+    def go(n):
+        asyncio.run(run.run_system("qv_system", cases[:n], labels, {}))
+
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "TAG", "v3dev200")
+    monkeypatch.setitem(run.SYSTEMS, "qv_system", system)
+    with pytest.raises(run.DailyLimit):
+        go(12)
+    quota_at.clear()
+    go(12)  # the five old errors are retried one after another
+    path = tmp_path / "pit_v3dev200_qv_system.jsonl"
+    assert len(run.read_rows(path)) == 12
+    bad.update(c["id"] for c in cases)  # then everything fails: new cases still trip the stop
+    with pytest.raises(run.ErrorStreak):
+        go(20)
+    assert list(run.read_rows(path))[12:] == ["C13", "C14", "C15", "C16"]

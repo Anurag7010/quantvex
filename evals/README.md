@@ -25,6 +25,10 @@ python -m evals.pit.run --bench v3-dev200 --systems llm_recall
 python -m evals.pit.run --bench v3-test200 --systems qv_system,majority,always_bullish,momentum20,llm_notools,llm_features,llm_tools,debate_notools,debate_tools
 ```
 
+Five errors in a row in one system, among cases not tried before, stop the run with a non-zero exit; the fifth case and
+the rest are not written. On test the four error rows written before the stop stay and count as wrong, so find the cause
+before restarting.
+
 The first test run fixes a fingerprint of `src/`, `evals/pit/`, `requirements.txt` and the model; a resume with anything
 different is refused. Failed cases are final on test and count as wrong. Primary comparison: `debate_tools` vs
 `llm_tools` (exact McNemar). Everything else is exploratory. `python -m evals.report` rebuilds the results page.

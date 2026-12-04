@@ -34,6 +34,13 @@ class TransientError(Exception):
     """Infrastructure failure (network, 5xx, rate limit): no row is written, the case is retried on resume."""
 
 
+MAX_ERROR_STREAK = 5
+
+
+class ErrorStreak(Exception):
+    """Every recent case failed (e.g. an account-level 400 or 402): stop before error rows fill the run."""
+
+
 async def _qv(case, labels):
     r = await importlib.import_module("evals.pit.system").run_system(case["ticker"], case["as_of"])
     return {"pred": baselines.VERDICT_MAP[r["verdict"]], "raw_verdict": r["verdict"], "latency_ms": r["latency_ms"]}
@@ -215,6 +222,7 @@ async def run_system(name, cases, labels, state):
     # on test a failed case is final: retrying could pick a luckier answer
     done = {i for i, r in rows.items() if r["status"] == "ok" or is_test()}
     toks = [r["tokens"] for r in rows.values() if r["status"] == "ok" and r.get("tokens")]
+    streak = 0  # new error rows in a row; on test the ones written before a stop stay and count as wrong
     with path.open("a") as f:
         for c in cases:
             if c["id"] in done:
@@ -229,6 +237,10 @@ async def run_system(name, cases, labels, state):
                 raise  # not the system's fault: no row, resume later
             except Exception as e:
                 row.update(status="error", pred=None, error=repr(e), tokens=getattr(e, "tokens", None))
+            # a retried error row does not count: resumes run old failures back to back
+            streak = streak + 1 if row["status"] == "error" and c["id"] not in rows else 0
+            if streak == MAX_ERROR_STREAK:  # this case and the rest are not written, so a resume runs them
+                raise ErrorStreak(f"{name}: {streak} errors in a row, last at {c['id']}: {row['error'][:300]}")
             f.write(json.dumps(row) + "\n")
             f.flush()
             if name in LLM and row["status"] == "ok":
@@ -402,6 +414,8 @@ def main(argv=None):
         asyncio.run(go())
     except (DailyLimit, TransientError) as e:
         print(f"stopped early ({type(e).__name__}); rerun the same command to resume")
+    except ErrorStreak as e:
+        raise SystemExit(f"halted, nothing more written: {e}") from e  # non-zero: find the cause first
     if RESULTS == COMMITTED:  # not for the gate's or a test's temp folder
         importlib.import_module("evals.report").main()
     if not results_visible():
