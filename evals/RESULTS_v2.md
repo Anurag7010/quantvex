@@ -8,7 +8,7 @@ pipeline has predictive skill.
 
 Every number below comes from `evals/results/pit_v2_summary.md`, which `python -m evals.pit.run` builds from the per-case files
 `evals/results/pit_v2_<system>.jsonl` and `pit_v2_labels.jsonl`. This benchmark replaces the v1 claim
-("76% vs 68% on 25 queries"); see `evals/README.md` for why v1 was withdrawn.
+("76% vs 68% on 25 queries"); see [README.md](README.md) for why v1 was withdrawn.
 
 ## Setup
 
@@ -126,12 +126,11 @@ LLM latency is Groq round-trip time.
 
 ## Forward test
 
-`.github/workflows/forward-test.yml` is written to run every weekday after the US close, but scheduled workflows only run on
-the default branch. It is not merged there yet, GitHub does not list it, and it has never run, so there are no forward results.
-Once it runs, it logs one `qv_system` verdict per ticker into
-`evals/forward/verdicts.db` through the existing `verdict_history` store, and scores each directional verdict once 5 and 30
-trading days have closed. It uses the store's existing raw-return rule, which is not SPY-relative. It needs no API keys.
-The first 30-day scores land about six weeks after it starts running on the default branch.
+`.github/workflows/forward-test.yml` runs on weekdays after the US close on the default branch. It logs one `qv_system` verdict
+per ticker into `evals/forward/verdicts.db` through the `verdict_history` store, and scores each directional verdict once 5 and
+30 trading days have closed. It uses the store's raw-return rule, which is not SPY-relative, and needs no API keys.
+Its first run was a manual one on 2026-12-04, before that day's US session: it logged 0 verdicts and scored 0.
+There are no forward results yet.
 
 ## Reproduce
 

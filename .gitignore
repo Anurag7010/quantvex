@@ -67,3 +67,9 @@ evals/results/*
 evals/pit/cache/
 
 paper/
+
+# Internal working notes, kept locally
+CLAUDE.md
+HANDOFF.md
+ROADMAP.md
+docs/handoffs/
