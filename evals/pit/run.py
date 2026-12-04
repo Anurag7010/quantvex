@@ -3,6 +3,7 @@ import argparse
 import asyncio
 import importlib
 import json
+import os
 import subprocess
 import time
 from collections import Counter
@@ -19,7 +20,9 @@ from finance_mcp.reasoning import llm_agents
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = COMMITTED = ROOT / "evals" / "results"
 LLM = ["llm_notools", "llm_features", "llm_tools", "debate_notools", "debate_tools", "llm_recall"]
-RPM, TPM, DAILY_BUDGET = 25, 7000, 200_000
+# pacing limits come from the shell environment; the defaults fit Groq's free tier
+RPM, TPM = int(os.getenv("QV_EVAL_RPM", "25")), int(os.getenv("QV_EVAL_TPM", "7000"))
+DAILY_BUDGET = 200_000
 TAG, ACTIVE = "v2", CASES  # set by main() from --bench
 
 
@@ -164,6 +167,8 @@ async def with_retry(call):
 
 
 PACER, CALL_EST = Pacer(), 600
+if RPM < 1 or TPM < CALL_EST:  # otherwise Pacer.acquire waits forever
+    raise SystemExit(f"QV_EVAL_RPM must be >= 1 and QV_EVAL_TPM >= {CALL_EST}")
 
 
 def is_test():

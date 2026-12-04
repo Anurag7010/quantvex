@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 
@@ -97,3 +100,15 @@ def test_infrastructure_failure_writes_no_row(monkeypatch, tmp_path):
     with pytest.raises(run.TransientError):
         asyncio.run(run.run_system("qv_system", [{"id": "A", "ticker": "A", "as_of": "1"}], {"A": "HOLD"}, {}))
     assert run.read_rows(tmp_path / "pit_v2_qv_system.jsonl") == {}
+
+
+@pytest.mark.parametrize("env,expected", [
+    ({}, "25 7000"),
+    ({"QV_EVAL_RPM": "900", "QV_EVAL_TPM": "240000"}, "900 240000"),
+    ({"QV_EVAL_TPM": "100"}, None),  # below one call's estimate: the pacer would hang
+])
+def test_pacing_limits_come_from_the_environment(env, expected):
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("QV_EVAL_")}
+    p = subprocess.run([sys.executable, "-c", "from evals.pit import run; print(run.RPM, run.TPM)"],
+                       cwd=run.ROOT, env={**clean, **env}, capture_output=True, text=True)
+    assert (p.stdout.strip() == expected) if expected else (p.returncode != 0 and "QV_EVAL_TPM" in p.stderr)

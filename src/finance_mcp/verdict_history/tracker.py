@@ -122,11 +122,8 @@ async def _schedule_price_updates(
             _update_price_sync, verdict_id, "correct_5d", price_5d, correct_5d, db_path
         )
         logger.info(
-            "verdict_5d_check",
-            verdict_id=verdict_id,
-            ticker=ticker,
-            price_5d=price_5d,
-            correct_5d=correct_5d,
+            "verdict_5d_check verdict_id=%s ticker=%s price_5d=%s correct_5d=%s",
+            verdict_id, ticker, price_5d, correct_5d,
         )
 
     # 30-day check (wait an additional 25 trading days)
@@ -138,11 +135,8 @@ async def _schedule_price_updates(
             _update_price_sync, verdict_id, "correct_30d", price_30d, correct_30d, db_path
         )
         logger.info(
-            "verdict_30d_check",
-            verdict_id=verdict_id,
-            ticker=ticker,
-            price_30d=price_30d,
-            correct_30d=correct_30d,
+            "verdict_30d_check verdict_id=%s ticker=%s price_30d=%s correct_30d=%s",
+            verdict_id, ticker, price_30d, correct_30d,
         )
 
 
@@ -180,10 +174,8 @@ async def record_verdict(
     await asyncio.to_thread(_write_verdict_sync, row, db_path)
 
     logger.info(
-        "verdict_recorded",
-        verdict_id=verdict_id,
-        ticker=row["ticker"],
-        verdict=row["verdict"],
+        "verdict_recorded verdict_id=%s ticker=%s verdict=%s",
+        verdict_id, row["ticker"], row["verdict"],
     )
 
     # Spawn background accuracy-check task (fire-and-forget)
