@@ -222,7 +222,7 @@ async def run_system(name, cases, labels, state):
     # on test a failed case is final: retrying could pick a luckier answer
     done = {i for i, r in rows.items() if r["status"] == "ok" or is_test()}
     toks = [r["tokens"] for r in rows.values() if r["status"] == "ok" and r.get("tokens")]
-    streak = 0  # error rows in a row
+    streak = 0  # new error rows in a row; on test the ones written before a stop stay and count as wrong
     with path.open("a") as f:
         for c in cases:
             if c["id"] in done:
@@ -237,7 +237,8 @@ async def run_system(name, cases, labels, state):
                 raise  # not the system's fault: no row, resume later
             except Exception as e:
                 row.update(status="error", pred=None, error=repr(e), tokens=getattr(e, "tokens", None))
-            streak = streak + 1 if row["status"] == "error" else 0
+            # a retried error row does not count: resumes run old failures back to back
+            streak = streak + 1 if row["status"] == "error" and c["id"] not in rows else 0
             if streak == MAX_ERROR_STREAK:  # this case and the rest are not written, so a resume runs them
                 raise ErrorStreak(f"{name}: {streak} errors in a row, last at {c['id']}: {row['error'][:300]}")
             f.write(json.dumps(row) + "\n")

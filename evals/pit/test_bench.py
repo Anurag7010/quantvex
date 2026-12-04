@@ -268,3 +268,33 @@ def test_separated_errors_do_not_stop_the_run(monkeypatch, tmp_path):
 
     _streak_run(monkeypatch, tmp_path, mostly_failing)
     assert len(run.read_rows(tmp_path / "pit_v3test200_qv_system.jsonl")) == 12
+
+
+def test_scattered_errors_do_not_stop_a_resumed_dev_run(monkeypatch, tmp_path):
+    cases = [{"id": f"C{i}", "ticker": "A", "as_of": "1"} for i in range(1, 21)]
+    labels = {c["id"]: "HOLD" for c in cases}
+    bad, quota_at = {"C1", "C3", "C5", "C7", "C9"}, {"C11"}
+
+    async def system(case, labels):
+        if case["id"] in bad:
+            raise RuntimeError("bad output")
+        if case["id"] in quota_at:
+            raise run.DailyLimit("tokens per day")
+        return {"pred": "HOLD", "latency_ms": 0.0}
+
+    def go(n):
+        asyncio.run(run.run_system("qv_system", cases[:n], labels, {}))
+
+    monkeypatch.setattr(run, "RESULTS", tmp_path)
+    monkeypatch.setattr(run, "TAG", "v3dev200")
+    monkeypatch.setitem(run.SYSTEMS, "qv_system", system)
+    with pytest.raises(run.DailyLimit):
+        go(12)
+    quota_at.clear()
+    go(12)  # the five old errors are retried one after another
+    path = tmp_path / "pit_v3dev200_qv_system.jsonl"
+    assert len(run.read_rows(path)) == 12
+    bad.update(c["id"] for c in cases)  # then everything fails: new cases still trip the stop
+    with pytest.raises(run.ErrorStreak):
+        go(20)
+    assert list(run.read_rows(path))[12:] == ["C13", "C14", "C15", "C16"]
