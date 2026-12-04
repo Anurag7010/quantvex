@@ -3,7 +3,6 @@
 Every number is computed from evals/results/*.jsonl. Missing results show as pending. Locked-test results stay hidden
 until every system has answered every test case.
 """
-import json
 from html import escape
 from pathlib import Path
 
@@ -137,7 +136,7 @@ def ledger():
     if not p.exists():
         return "<p>No test run has been started.</p>"
     body = [[escape(r["utc"]), f'<code>{escape(r["sha"][:8])}</code>', escape(", ".join(r["systems"]))]
-            for r in map(json.loads, p.read_text().splitlines())]
+            for r in run.read_jsonl(p)]
     return table(["Time (UTC)", "Commit", "Systems"], body)
 
 

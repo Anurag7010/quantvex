@@ -79,9 +79,10 @@ def _run_tool(call: Any, allowed: set[str], features_fn: FeaturesFn) -> str:
         t = str(json.loads(call.function.arguments or "{}").get("ticker", "")).upper()
         if t not in allowed:
             raise ValueError(f"ticker must be one of {sorted(allowed)}")
-        return json.dumps(features_fn(t), separators=(",", ":"), default=str)
-    except Exception as e:  # tool errors go back to the model, not up the stack
+    except Exception as e:  # a bad request from the model goes back to the model
         return json.dumps({"error": str(e)})
+    # a data failure is not the model's fault: let it raise, never answer from an error message
+    return json.dumps(features_fn(t), separators=(",", ":"), default=str)
 
 
 def _tokens(resp: Any) -> int:
