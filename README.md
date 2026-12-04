@@ -56,7 +56,7 @@ Frontend, in a second terminal (Node.js 18+):
 ```bash
 cd frontend
 cp .env.example .env    # set REACT_APP_API_KEY (same as MCP_API_KEY) and REACT_APP_API_URL
-npm install
+npm ci
 npm start               # http://localhost:3000
 ```
 
@@ -78,7 +78,7 @@ React frontend -> FastAPI (mcp_server/) -> Groq chat agent / tool handlers
 | `frontend/` | React and TypeScript app |
 | `scripts/` | graph seeding and smoke checks ([list](scripts/README.md)) |
 
-Six tools are listed at `/.well-known/mcp`: `quote.latest`, `quote.stream`, `trace_impact`, `analyze_news_impact`, `multi_agent_analysis`, `edgar_refresh`. Tool, chat, metrics, calibration, admin and verdict endpoints need the `X-API-Key` header (`/stream/analysis` takes `api_key` as a query parameter).
+`/capabilities` lists six tools: `quote.latest`, `quote.stream`, `trace_impact`, `analyze_news_impact`, `multi_agent_analysis`, `edgar_refresh`. Tool, chat, metrics, calibration, admin and verdict endpoints need the `X-API-Key` header (`/stream/analysis` takes `api_key` as a query parameter).
 
 The seed graph is hand-curated: 62 companies, 20 commodities, 69 `DEPENDS_ON` and 53 `REQUIRES` edges (printed by `scripts/seed_production_data.py --dry-run`).
 
