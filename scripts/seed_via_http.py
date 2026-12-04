@@ -3,8 +3,8 @@ Seed AuraDB via HTTP REST API (port 443) — bypasses Bolt/driver issues.
 
 Usage:
     python scripts/seed_via_http.py \
-        --uri neo4j+s://41f9e152.databases.neo4j.io \
-        --password IU-KwWM9jH2sHluMoDVOq3fVSP6uIYjh0ZRKjDNPaZU
+        --uri neo4j+s://<instance-id>.databases.neo4j.io \
+        --password "$NEO4J_PASSWORD"
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def run_query(base_url: str, auth_header: str, query: str, params: dict = {}) ->
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--uri", required=True, help="e.g. neo4j+s://41f9e152.databases.neo4j.io")
+    parser.add_argument("--uri", required=True, help="e.g. neo4j+s://<instance-id>.databases.neo4j.io")
     parser.add_argument("--user", default="neo4j")
     parser.add_argument("--password", required=True)
     args = parser.parse_args()
