@@ -15,3 +15,10 @@ Run from the repository root:
 ```bash
 PYTHONPATH=src:. python scripts/<name>.py
 ```
+
+`seed_via_http.py` needs the target instance and its password (`--user` defaults to `neo4j`):
+
+```bash
+PYTHONPATH=src:. python scripts/seed_via_http.py \
+    --uri neo4j+s://<instance-id>.databases.neo4j.io --password "$NEO4J_PASSWORD"
+```

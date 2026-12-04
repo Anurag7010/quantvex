@@ -6,7 +6,7 @@ That is below the majority-class baseline (40.4%) and the always-bullish baselin
 No system here beats predicting the most common class. Nothing in this benchmark shows that the
 pipeline has predictive skill.
 
-Every number below comes from `evals/results/pit_v2_summary.md`, which `python -m evals.pit.run` builds from the per-case files
+Every number below comes from `evals/results/pit_v2_summary.md`, which `python -m evals.pit.run --systems qv_system,majority,always_bullish,momentum20,llm_notools,llm_features` builds from the per-case files
 `evals/results/pit_v2_<system>.jsonl` and `pit_v2_labels.jsonl`. This benchmark replaces the v1 claim
 ("76% vs 68% on 25 queries"); see [README.md](README.md) for why v1 was withdrawn.
 
@@ -135,6 +135,7 @@ There are no forward results yet.
 ## Reproduce
 
 ```bash
-python -m evals.pit.run                       # resumes; rewrites evals/results/pit_v2_summary.md
+# resumes; with all rows present it makes no API calls. Rewrites evals/results/pit_v2_summary.md and docs/index.html
+python -m evals.pit.run --systems qv_system,majority,always_bullish,momentum20,llm_notools,llm_features
 python -m pytest evals/pit evals/forward -q   # includes the no-future-data test
 ```

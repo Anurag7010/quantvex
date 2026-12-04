@@ -21,7 +21,7 @@ Demo: [frontend](https://quantvex.vercel.app) and [API docs](https://quantvex-ap
 
 McNemar exact test against momentum: p = 0.25; against the single LLM call: p = 1.00.
 
-Source: [`evals/results/pit_v2_summary.md`](evals/results/pit_v2_summary.md), built from the per-case files by `python -m evals.pit.run`. Setup: [`evals/RESULTS_v2.md`](evals/RESULTS_v2.md).
+Source: [`evals/results/pit_v2_summary.md`](evals/results/pit_v2_summary.md), built from the per-case files by `python -m evals.pit.run --systems qv_system,majority,always_bullish,momentum20,llm_notools,llm_features`, which rewrites that file. Setup: [`evals/RESULTS_v2.md`](evals/RESULTS_v2.md).
 
 **Benchmark v3** (does an LLM debate beat a single call, and at what token cost?) is still running. Its locked test has no results yet, so no v3 number is reported here. [`docs/index.html`](docs/index.html) holds partial development runs, which are not findings. Method: [`docs/WRITEUP.md`](docs/WRITEUP.md). Commands: [`evals/README.md`](evals/README.md).
 
